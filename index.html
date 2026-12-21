@@ -398,7 +398,7 @@ const hap=(t)=>{try{tg&&tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}}
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ЗАЩИТА. SERVER
+/* ЗАЩИТА. SERVER */
 const CONFIG=Object.freeze({SERVER:'https://jckoziwygfslfsrqnqva.supabase.co/functions/v1/shop-api',MAX_TOPUP:10000,MAX_BALANCE:100000});
 const SALT='rm4|'+((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id)||'guest');
 function hash(str){let a=0xdeadbeef^str.length,b=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
