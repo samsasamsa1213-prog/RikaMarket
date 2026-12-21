@@ -264,7 +264,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 <symbol id="i-sbp" viewBox="0 0 40 40"><g stroke="#0c0f15" stroke-width="1.2" stroke-linejoin="round"><path d="M20 20L36 20L28 33.9z" fill="#46a5e0"/><path d="M20 20L28 33.9L12 33.9z" fill="#5b57a2"/><path d="M20 20L12 33.9L4 20z" fill="#d90751"/><path d="M20 20L4 20L12 6.1z" fill="#ed6f26"/><path d="M20 20L12 6.1L28 6.1z" fill="#fab718"/><path d="M20 20L28 6.1L36 20z" fill="#63b931"/></g></symbol>
 </defs></svg>
 
-<!-- приветствие с 3D-маркетом -->
+<!-- приветствие -->
 <div id="splash">
   <div class="stage"><div class="logo"><i class="rg"></i><i class="core"></i></div></div>
   <div class="wel"><span style="animation-delay:.3s">Добро пожаловать</span> <span style="animation-delay:.8s">на маркет</span><span class="m">от Рика</span></div>
@@ -274,7 +274,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 <div id="app">
   <div class="top"><h1><svg class="i" style="color:var(--a)"><use href="#i-shop"/></svg><span id="ttl">Каталог</span></h1></div>
   <main>
-    <!-- КАТАЛОГ -->
     <section class="tab on" id="t0">
       <div class="grid">
         <button class="tile" data-p="bear" style="--tc:rgba(224,168,106,.22)">
@@ -288,7 +287,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
           <div class="pr"><span>курс</span><b>100 ★ = 1</b></div><div class="ln"></div>
         </button>
       </div>
-      
     </section>
 
     <section class="tab" id="t1"><div class="list" id="hist"></div></section>
@@ -375,9 +373,28 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   <div id="m-list">
     <h2>Пополнить баланс</h2><p>Выбери способ пополнения</p>
     <button class="meth" id="mStars"><div class="mi"><svg width="40" height="40"><use href="#i-star" width="40" height="40"/></svg></div><div class="mt"><b>Telegram Stars</b><small>1 звезда = 0,90 ₽</small></div><svg class="ch" width="22" height="22"><use href="#i-next" width="22" height="22"/></svg></button>
+
+    <button class="meth" id="mCrypto">
+      <div class="mi">
+        <svg width="40" height="40" viewBox="0 0 48 48">
+          <defs>
+            <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#00c2ff"/>
+              <stop offset="1" stop-color="#0057ff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="21" fill="url(#cbg)"/>
+          <text x="24" y="30" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="800" fill="#fff" letter-spacing="0.5">CB</text>
+        </svg>
+      </div>
+      <div class="mt"><b>Crypto Bot</b><small>USDT · TON · BTC</small></div>
+      <svg class="ch" width="22" height="22"><use href="#i-next" width="22" height="22"/></svg>
+    </button>
+
     <button class="meth off" id="mSbp"><span class="soon">Скоро будет</span><div class="mi"><svg width="38" height="38"><use href="#i-sbp" width="38" height="38"/></svg></div><div class="mt"><b>СБП</b><small>Пока недоступно</small></div></button>
     <button class="ghost" id="tc" style="margin-top:16px;width:100%">Отмена</button>
   </div>
+
   <div id="m-stars" style="display:none">
     <h2>Пополнить баланс</h2><p>1 звезда = 0,90 ₽</p>
     <label class="field" style="margin-top:18px"><span><svg class="i" style="width:24px;height:24px"><use href="#i-star"/></svg></span><input id="ta" type="number" inputmode="numeric" placeholder="Количество звёзд" min="1"></label>
@@ -386,6 +403,14 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
     <div class="err" id="e3"></div>
     <button class="btn" id="tb" style="margin-top:6px">Пополнить</button>
     <button class="ghost" id="tbk" style="margin-top:12px;width:100%">Назад</button>
+  </div>
+
+  <div id="m-crypto" style="display:none">
+    <h2>Пополнить через Crypto Bot</h2><p>Минимум 50 ₽</p>
+    <label class="field" style="margin-top:18px"><span>₽</span><input id="ca" type="number" inputmode="numeric" placeholder="Сумма в рублях" min="50"></label>
+    <div class="err" id="e4"></div>
+    <button class="btn" id="cb" style="margin-top:6px">Оплатить</button>
+    <button class="ghost" id="cbk" style="margin-top:12px;width:100%">Назад</button>
   </div>
 </div></div>
 
@@ -468,7 +493,7 @@ async function loadRates(){
 }
 loadRates();setInterval(loadRates,60000);
 
-/* пополнение через Telegram Stars */
+/* пополнение */
 $('#top').onclick=()=>{if(!accepted)return showTerms();$('#ta').value='';$('#e3').textContent='';tcalc();mStep(0);$('#ov2').classList.add('on')};
 $('#tc').onclick=()=>$('#ov2').classList.remove('on');
 $('#ov2').addEventListener('click',e=>{if(e.target.id==='ov2')$('#ov2').classList.remove('on')});
@@ -476,11 +501,37 @@ $$('[data-a]').forEach(b=>b.onclick=()=>{$('#ta').value=b.dataset.a;tcalc();hap(
 const STAR_RUB=0.9,MIN_STARS=1;
 const money=v=>v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
 function tcalc(){const n=Math.floor(+$('#ta').value||0);$('#tr').textContent=money(n*STAR_RUB)+' ₽'}
-function mStep(n){$('#m-list').style.display=n?'none':'block';$('#m-stars').style.display=n?'block':'none'}
+function mStep(n){$('#m-list').style.display=n===0?'block':'none';$('#m-stars').style.display=n===1?'block':'none';$('#m-crypto').style.display=n===2?'block':'none'}
 $('#ta').addEventListener('input',()=>{$('#e3').textContent='';tcalc()});
 $('#mStars').onclick=()=>{mStep(1);hap('light')};
 $('#tbk').onclick=()=>mStep(0);
 $('#mSbp').onclick=()=>{toast('Оплата через СБП скоро появится');hap('light')};
+
+/* Crypto Bot */
+$('#mCrypto').onclick=()=>{mStep(2);hap('light')};
+$('#cbk').onclick=()=>mStep(0);
+$('#cb').onclick = async () => {
+  const rub = Math.floor(+$('#ca').value || 0);
+  if (rub < 50) { $('#e4').textContent = 'Минимум 50 ₽'; return; }
+  $('#e4').textContent = '';
+  try {
+    const r = await fetch(CONFIG.SERVER, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY'
+      },
+      body: JSON.stringify({ action: 'topup_crypto', rub, initData: tg.initData })
+    });
+    const d = await r.json();
+    if (!d.url) { $('#e4').textContent = d.error || 'Ошибка сервера'; return; }
+    tg.openLink(d.url);
+  } catch (e) {
+    $('#e4').textContent = 'Нет связи с сервером';
+  }
+};
+
+/* Telegram Stars */
 $('#tb').onclick = async () => {
   const stars = Math.floor(+$('#ta').value || 0);
   if (stars < 1) { $('#e3').textContent = 'Минимум 1 звезда'; return; }
@@ -488,18 +539,14 @@ $('#tb').onclick = async () => {
   try {
     const r = await fetch(CONFIG.SERVER, {
       method: 'POST',
-    headers: {
-  'Content-Type': 'application/json',
-  'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY',
-  'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY'
-},
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY'
+      },
       body: JSON.stringify({ action: 'topup', stars, initData: tg.initData })
     });
-  const text = await r.text();
-toast('Ответ: ' + text);
-let d;
-try { d = JSON.parse(text); } catch { return; }
-if (!d.url) { $('#e3').textContent = d.error || 'Ошибка сервера'; return; }
+    const d = await r.json();
+    if (!d.url) { $('#e3').textContent = d.error || 'Ошибка сервера'; return; }
     tg.openInvoice(d.url, (st) => {
       if (st === 'paid') {
         $('#ov2').classList.remove('on');
@@ -513,15 +560,15 @@ if (!d.url) { $('#e3').textContent = d.error || 'Ошибка сервера'; r
     $('#e3').textContent = 'Нет связи с сервером';
   }
 };
+
 async function refreshBalance() {
   try {
     const r = await fetch(CONFIG.SERVER, {
       method: 'POST',
-     headers: {
-  'Content-Type': 'application/json',
-  'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY',
-  'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY'
-},
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY'
+      },
       body: JSON.stringify({ action: 'balance', initData: tg.initData })
     });
     const d = await r.json();
@@ -537,7 +584,6 @@ $('#b1').onclick=()=>{if(!accepted)return showTerms();
   const u=un.value.trim();
   if(u.length<5){$('#e1').textContent='Юзернейм должен быть от 5 символов';return}
   addBuy({t:'bear',title:'Мишка от Рика',sub:'@'+u,s:'wait'});
-  // тут отправь заявку на свой сервер: fetch('/api/bear',{method:'POST',body:JSON.stringify({username:u,initData:tg&&tg.initData})})
   closeP();setTimeout(()=>sheet('Заявка отправлена','Мишка от Рика уже летит к <b>@'+esc(u)+'</b>.<br>Мы напишем в Telegram, как только отправим.'),350);
   un.value='';
 };
@@ -565,7 +611,7 @@ $('#mc').onclick=()=>$('#ov').classList.remove('on');
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')$('#ov').classList.remove('on')});
 
 /* покупки */
-const DEMO=!CONFIG.SERVER; // true: заказы сами станут «Выполнено» через пару секунд (для показа). В бою поставь false и вызывай completeOrder(id) после реального выполнения заказа
+const DEMO=!CONFIG.SERVER;
 function addBuy(o){o.id=Date.now()+''+Math.floor(Math.random()*999);o.d=Date.now();buys.unshift(o);LS.set('rm3_buys',buys);if(CONFIG.SERVER&&o.s==='wait')api('/order',o).catch(()=>{});if(o.s==='wait'&&DEMO)setTimeout(()=>completeOrder(o.id),6000);return o.id}
 function completeOrder(id){const b=buys.find(x=>x.id===id);if(!b||b.s==='done')return;b.s='done';LS.set('rm3_buys',buys);renderHist();renderPro();hap('medium')}
 if(DEMO)buys.filter(b=>b.s==='wait').forEach(b=>setTimeout(()=>completeOrder(b.id),3000));
@@ -594,9 +640,9 @@ function renderPro(){
   $('#av').innerHTML=avatar(seed);
   const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
   if(u){
-  $('#pn').textContent=[u.first_name,u.last_name].filter(Boolean).join(' ');
-  $('#pu').textContent=(u.username?'@'+u.username+' · ':'')+'ID '+u.id;
-}
+    $('#pn').textContent=[u.first_name,u.last_name].filter(Boolean).join(' ');
+    $('#pu').textContent=(u.username?'@'+u.username+' · ':'')+'ID '+u.id;
+  }
   $('#s1').textContent=buys.length;$('#s2').textContent=buys.reduce((a,b)=>a+(b.g||0),0);
   $('#bal').textContent=fmt(balRub);
 }
