@@ -495,8 +495,11 @@ $('#tb').onclick = async () => {
 },
       body: JSON.stringify({ action: 'topup', stars, initData: tg.initData })
     });
-    const d = await r.json();
-    if (!d.url) { $('#e3').textContent = d.error || 'Ошибка сервера'; return; }
+  const text = await r.text();
+toast('Ответ: ' + text);
+let d;
+try { d = JSON.parse(text); } catch { return; }
+if (!d.url) { $('#e3').textContent = d.error || 'Ошибка сервера'; return; }
     tg.openInvoice(d.url, (st) => {
       if (st === 'paid') {
         $('#ov2').classList.remove('on');
