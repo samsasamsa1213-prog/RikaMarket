@@ -488,11 +488,11 @@ $('#tb').onclick = async () => {
   try {
     const r = await fetch(CONFIG.SERVER, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': 'sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3',
-        'Authorization': 'Bearer sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3'
-      },
+    headers: {
+  'Content-Type': 'application/json',
+  'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY',
+  'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY'
+},
       body: JSON.stringify({ action: 'topup', stars, initData: tg.initData })
     });
     const d = await r.json();
@@ -514,11 +514,11 @@ async function refreshBalance() {
   try {
     const r = await fetch(CONFIG.SERVER, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': 'sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3',
-        'Authorization': 'Bearer sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3'
-      },
+     headers: {
+  'Content-Type': 'application/json',
+  'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY',
+  'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY'
+},
       body: JSON.stringify({ action: 'balance', initData: tg.initData })
     });
     const d = await r.json();
