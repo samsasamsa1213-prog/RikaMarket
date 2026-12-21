@@ -593,7 +593,10 @@ function avatar(s){
 function renderPro(){
   $('#av').innerHTML=avatar(seed);
   const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
-  if(u){$('#pn').textContent=[u.first_name,u.last_name].filter(Boolean).join(' ');$('#pu').textContent=u.username?'@'+u.username:'ID '+u.id}
+  if(u){
+  $('#pn').textContent=[u.first_name,u.last_name].filter(Boolean).join(' ');
+  $('#pu').textContent=(u.username?'@'+u.username+' · ':'')+'ID '+u.id;
+}
   $('#s1').textContent=buys.length;$('#s2').textContent=buys.reduce((a,b)=>a+(b.g||0),0);
   $('#bal').textContent=fmt(balRub);
 }
