@@ -217,6 +217,13 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 .chk input:checked+i svg{stroke-dashoffset:0}
 #toast{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));z-index:90;padding:14px 16px;border-radius:16px;background:#1a1f2e;border:1px solid rgba(255,199,102,.3);color:#ffd9a0;font-size:14px;text-align:center;transform:translateY(-160%);transition:transform .5s cubic-bezier(.2,1,.3,1)}
 #toast.on{transform:none}
+.meth{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;margin-top:12px;border-radius:20px;text-align:left;background:var(--sf);border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 4px 0 #000,0 12px 26px rgba(0,0,0,.45);transition:transform .15s,box-shadow .15s;overflow:hidden}
+.meth:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 1px 0 #000}
+.meth .mi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);flex:none}
+.meth .mt b{display:block;font-size:17px}.meth .mt small{color:var(--mut);font-size:13px}
+.meth .ch{margin-left:auto;color:var(--mut)}
+.meth.off .mi,.meth.off .mt{opacity:.55;filter:saturate(.6)}
+.soon{position:absolute;right:0;top:0;padding:5px 12px;font-size:11px;font-weight:800;letter-spacing:.3px;border-radius:0 20px 0 14px;background:linear-gradient(180deg,#ffd98a,#e8962a);color:#2a1700}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -254,6 +261,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-sbp" viewBox="0 0 40 40"><g stroke="#0c0f15" stroke-width="1.2" stroke-linejoin="round"><path d="M20 20L36 20L28 33.9z" fill="#46a5e0"/><path d="M20 20L28 33.9L12 33.9z" fill="#5b57a2"/><path d="M20 20L12 33.9L4 20z" fill="#d90751"/><path d="M20 20L4 20L12 6.1z" fill="#ed6f26"/><path d="M20 20L12 6.1L28 6.1z" fill="#fab718"/><path d="M20 20L28 6.1L36 20z" fill="#63b931"/></g></symbol>
 </defs></svg>
 
 <!-- приветствие с 3D-маркетом -->
@@ -364,12 +372,21 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 
 <!-- окно: пополнение -->
 <div class="ov" id="ov2"><div class="sheet">
-  <h2>Пополнить баланс</h2><p>Выбери сумму в рублях</p>
-  <label class="field" style="margin-top:18px"><span>₽</span><input id="ta" type="number" inputmode="numeric" placeholder="Сумма" min="0"></label>
-  <div class="chips" style="justify-content:center"><button data-a="500">500</button><button data-a="1000">1 000</button><button data-a="2500">2 500</button><button data-a="5000">5 000</button></div>
-  <div class="err" id="e3"></div>
-  <button class="btn" id="tb" style="margin-top:6px">Пополнить</button>
-  <button class="ghost" id="tc" style="margin-top:12px;width:100%">Отмена</button>
+  <div id="m-list">
+    <h2>Пополнить баланс</h2><p>Выбери способ пополнения</p>
+    <button class="meth" id="mStars"><div class="mi"><svg width="40" height="40"><use href="#i-star" width="40" height="40"/></svg></div><div class="mt"><b>Telegram Stars</b><small>1 звезда = 0,90 ₽</small></div><svg class="ch" width="22" height="22"><use href="#i-next" width="22" height="22"/></svg></button>
+    <button class="meth off" id="mSbp"><span class="soon">Скоро будет</span><div class="mi"><svg width="38" height="38"><use href="#i-sbp" width="38" height="38"/></svg></div><div class="mt"><b>СБП</b><small>Пока недоступно</small></div></button>
+    <button class="ghost" id="tc" style="margin-top:16px;width:100%">Отмена</button>
+  </div>
+  <div id="m-stars" style="display:none">
+    <h2>Пополнение звёздами</h2><p>1 звезда = 0,90 ₽</p>
+    <label class="field" style="margin-top:18px"><span><svg class="i" style="width:24px;height:24px"><use href="#i-star"/></svg></span><input id="ta" type="number" inputmode="numeric" placeholder="Количество звёзд" min="0"></label>
+    <div class="chips" style="justify-content:center"><button data-a="100">100</button><button data-a="500">500</button><button data-a="1000">1000</button><button data-a="5000">5000</button></div>
+    <div class="conv"><div><small>Зачислится</small><b id="tr">0,00 ₽</b></div><svg class="i"><use href="#i-swap"/></svg><div><small>Курс</small><b>0,90 ₽</b></div></div>
+    <div class="err" id="e3"></div>
+    <button class="btn" id="tb" style="margin-top:6px">Пополнить</button>
+    <button class="ghost" id="tbk" style="margin-top:12px;width:100%">Назад</button>
+  </div>
 </div></div>
 
 <script>
@@ -453,18 +470,38 @@ async function loadRates(){
 loadRates();setInterval(loadRates,60000);
 
 /* пополнение (демо: баланс меняется только на телефоне) */
-$('#top').onclick=()=>{if(!accepted)return showTerms();$('#ta').value='';$('#e3').textContent='';$('#ov2').classList.add('on')};
+$('#top').onclick=()=>{if(!accepted)return showTerms();$('#ta').value='';$('#e3').textContent='';tcalc();mStep(0);$('#ov2').classList.add('on')};
 $('#tc').onclick=()=>$('#ov2').classList.remove('on');
 $('#ov2').addEventListener('click',e=>{if(e.target.id==='ov2')$('#ov2').classList.remove('on')});
-$$('[data-a]').forEach(b=>b.onclick=()=>{$('#ta').value=b.dataset.a;hap('light')});
-$('#tb').onclick=()=>{if(!accepted)return showTerms();
-  const a=Math.floor(+$('#ta').value);
-  if(!(a>=100)){$('#e3').textContent='Минимальная сумма 100 ₽';return}
-  // тут подключи свою оплату и увеличивай баланс только после подтверждения платежа
-  if(!credit(a))return;
-  addBuy({t:'plus',title:'Пополнение баланса',sub:'+'+a.toLocaleString('ru-RU')+' ₽',s:'done'});
+$$('[data-a]').forEach(b=>b.onclick=()=>{$('#ta').value=b.dataset.a;tcalc();hap('light')});
+const STAR_RUB=0.9,MIN_STARS=10; // 1 звезда = 0,90 ₽. Число в коде не защита: при подключении сервера он должен сам пересчитывать звёзды в рубли
+const money=v=>v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+function tcalc(){const n=Math.floor(+$('#ta').value||0);$('#tr').textContent=money(n*STAR_RUB)+' ₽'}
+function mStep(n){$('#m-list').style.display=n?'none':'block';$('#m-stars').style.display=n?'block':'none'}
+$('#ta').addEventListener('input',()=>{$('#e3').textContent='';tcalc()});
+$('#mStars').onclick=()=>{mStep(1);hap('light')};
+$('#tbk').onclick=()=>mStep(0);
+$('#mSbp').onclick=()=>{toast('Оплата через СБП скоро появится');hap('light')};
+$('#tb').onclick=()=>{
+  if(!accepted)return showTerms();
+  const n=Math.floor(+$('#ta').value||0);
+  if(n<MIN_STARS){$('#e3').textContent='Минимум '+MIN_STARS+' звёзд';return}
+  if(CONFIG.SERVER){
+    const refresh=()=>api('/balance').then(x=>{balRub=Math.max(0,+x.rub||0);upd();renderPro()}).catch(()=>{});
+    api('/topup',{method:'stars',stars:n}).then(r=>{
+      if(!r.url)throw new Error('no url');
+      if(tg&&tg.openInvoice)tg.openInvoice(r.url,st=>{
+        if(st==='paid'){$('#ov2').classList.remove('on');toast('Оплата прошла, баланс обновится');setTimeout(refresh,2000);setTimeout(refresh,6000)}
+        else if(st==='failed')$('#e3').textContent='Оплата не прошла';
+      });else window.open(r.url,'_blank');
+    }).catch(()=>{$('#e3').textContent='Сервер недоступен'});
+    return;
+  }
+  const rub=Math.round(n*STAR_RUB*100)/100;
+  if(!credit(rub))return; // демо-режим: начисление без оплаты, с лимитами
+  addBuy({t:'plus',title:'Пополнение звёздами',sub:'+'+money(rub)+' ₽ · '+n+' звёзд',s:'done'});
   $('#ov2').classList.remove('on');upd();renderPro();
-  setTimeout(()=>sheet('Баланс пополнен','На счёт зачислено <b>'+a.toLocaleString('ru-RU')+' ₽</b>.'),350);
+  setTimeout(()=>sheet('Баланс пополнен','Зачислено <b>'+money(rub)+' ₽</b> за <b>'+n+'</b> звёзд.'),350);
 };
 
 /* мишка */
