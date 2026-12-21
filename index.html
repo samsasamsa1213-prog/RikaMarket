@@ -379,9 +379,9 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
     <button class="ghost" id="tc" style="margin-top:16px;width:100%">Отмена</button>
   </div>
   <div id="m-stars" style="display:none">
-    <h2>Пополнение звёздами</h2><p>1 звезда = 0,90 ₽</p>
-    <label class="field" style="margin-top:18px"><span><svg class="i" style="width:24px;height:24px"><use href="#i-star"/></svg></span><input id="ta" type="number" inputmode="numeric" placeholder="Количество звёзд" min="0"></label>
-    <div class="chips" style="justify-content:center"><button data-a="100">100</button><button data-a="500">500</button><button data-a="1000">1000</button><button data-a="5000">5000</button></div>
+    <h2>Пополнить баланс</h2><p>1 звезда = 0,90 ₽</p>
+    <label class="field" style="margin-top:18px"><span><svg class="i" style="width:24px;height:24px"><use href="#i-star"/></svg></span><input id="ta" type="number" inputmode="numeric" placeholder="Количество звёзд" min="1"></label>
+    <div class="chips" style="justify-content:center"><button data-a="1">1</button><button data-a="10">10</button><button data-a="100">100</button><button data-a="500">500</button></div>
     <div class="conv"><div><small>Зачислится</small><b id="tr">0,00 ₽</b></div><svg class="i"><use href="#i-swap"/></svg><div><small>Курс</small><b>0,90 ₽</b></div></div>
     <div class="err" id="e3"></div>
     <button class="btn" id="tb" style="margin-top:6px">Пополнить</button>
@@ -398,9 +398,8 @@ const hap=(t)=>{try{tg&&tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}}
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ЗАЩИТА. SERVER: адрес твоего бэкенда. Пока пусто, работает демо-режим с подписанным локальным балансом.
-   Настоящая защита только на сервере: баланс хранится там, а приложение его лишь показывает. */
-const CONFIG=Object.freeze({SERVER:'',MAX_TOPUP:10000,MAX_BALANCE:100000});
+/* ЗАЩИТА. SERVER
+const CONFIG=Object.freeze({SERVER:'https://jckoziwygfslfsrqnqva.supabase.co/functions/v1/shop-api',MAX_TOPUP:10000,MAX_BALANCE:100000});
 const SALT='rm4|'+((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id)||'guest');
 function hash(str){let a=0xdeadbeef^str.length,b=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
 function readBal(){const r=LS.get('rm4_bal',null);if(r===null)return 0;if(r&&typeof r.v==='number'&&r.v>=0&&r.v<=CONFIG.MAX_BALANCE&&r.s===hash(SALT+'|'+r.v+'|'+r.t))return r.v;return null}
@@ -469,12 +468,12 @@ async function loadRates(){
 }
 loadRates();setInterval(loadRates,60000);
 
-/* пополнение (демо: баланс меняется только на телефоне) */
+/* пополнение через Telegram Stars */
 $('#top').onclick=()=>{if(!accepted)return showTerms();$('#ta').value='';$('#e3').textContent='';tcalc();mStep(0);$('#ov2').classList.add('on')};
 $('#tc').onclick=()=>$('#ov2').classList.remove('on');
 $('#ov2').addEventListener('click',e=>{if(e.target.id==='ov2')$('#ov2').classList.remove('on')});
 $$('[data-a]').forEach(b=>b.onclick=()=>{$('#ta').value=b.dataset.a;tcalc();hap('light')});
-const STAR_RUB=0.9,MIN_STARS=10; // 1 звезда = 0,90 ₽. Число в коде не защита: при подключении сервера он должен сам пересчитывать звёзды в рубли
+const STAR_RUB=0.9,MIN_STARS=1;
 const money=v=>v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
 function tcalc(){const n=Math.floor(+$('#ta').value||0);$('#tr').textContent=money(n*STAR_RUB)+' ₽'}
 function mStep(n){$('#m-list').style.display=n?'none':'block';$('#m-stars').style.display=n?'block':'none'}
@@ -482,27 +481,43 @@ $('#ta').addEventListener('input',()=>{$('#e3').textContent='';tcalc()});
 $('#mStars').onclick=()=>{mStep(1);hap('light')};
 $('#tbk').onclick=()=>mStep(0);
 $('#mSbp').onclick=()=>{toast('Оплата через СБП скоро появится');hap('light')};
-$('#tb').onclick=()=>{
-  if(!accepted)return showTerms();
-  const n=Math.floor(+$('#ta').value||0);
-  if(n<MIN_STARS){$('#e3').textContent='Минимум '+MIN_STARS+' звёзд';return}
-  if(CONFIG.SERVER){
-    const refresh=()=>api('/balance').then(x=>{balRub=Math.max(0,+x.rub||0);upd();renderPro()}).catch(()=>{});
-    api('/topup',{method:'stars',stars:n}).then(r=>{
-      if(!r.url)throw new Error('no url');
-      if(tg&&tg.openInvoice)tg.openInvoice(r.url,st=>{
-        if(st==='paid'){$('#ov2').classList.remove('on');toast('Оплата прошла, баланс обновится');setTimeout(refresh,2000);setTimeout(refresh,6000)}
-        else if(st==='failed')$('#e3').textContent='Оплата не прошла';
-      });else window.open(r.url,'_blank');
-    }).catch(()=>{$('#e3').textContent='Сервер недоступен'});
-    return;
+$('#tb').onclick = async () => {
+  const stars = Math.floor(+$('#ta').value || 0);
+  if (stars < 1) { $('#e3').textContent = 'Минимум 1 звезда'; return; }
+  $('#e3').textContent = '';
+  try {
+    const r = await fetch(CONFIG.SERVER, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'topup', stars, initData: tg.initData })
+    });
+    const d = await r.json();
+    if (!d.url) { $('#e3').textContent = d.error || 'Ошибка сервера'; return; }
+    tg.openInvoice(d.url, (st) => {
+      if (st === 'paid') {
+        $('#ov2').classList.remove('on');
+        toast('Оплата прошла, баланс обновляется');
+        setTimeout(refreshBalance, 2000);
+      } else if (st === 'failed') {
+        $('#e3').textContent = 'Оплата не прошла';
+      }
+    });
+  } catch (e) {
+    $('#e3').textContent = 'Нет связи с сервером';
   }
-  const rub=Math.round(n*STAR_RUB*100)/100;
-  if(!credit(rub))return; // демо-режим: начисление без оплаты, с лимитами
-  addBuy({t:'plus',title:'Пополнение звёздами',sub:'+'+money(rub)+' ₽ · '+n+' звёзд',s:'done'});
-  $('#ov2').classList.remove('on');upd();renderPro();
-  setTimeout(()=>sheet('Баланс пополнен','Зачислено <b>'+money(rub)+' ₽</b> за <b>'+n+'</b> звёзд.'),350);
 };
+async function refreshBalance() {
+  try {
+    const r = await fetch(CONFIG.SERVER, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'balance', initData: tg.initData })
+    });
+    const d = await r.json();
+    balRub = Number(d.rub || 0);
+    upd(); renderPro();
+  } catch {}
+}
 
 /* мишка */
 const un=$('#un');
@@ -580,9 +595,8 @@ chks.forEach(c=>c.onchange=()=>{$('#tok').disabled=!chks.every(x=>x.checked);hap
 $('#tok').onclick=()=>{if(!chks.every(x=>x.checked))return;accepted=true;LS.set('rm4_terms',1);$('#terms').classList.remove('on');enter()};
 $('#owner').onclick=()=>{const u='https://t.me/userrik';try{tg&&tg.openTelegramLink?tg.openTelegramLink(u):window.open(u,'_blank')}catch(e){window.open(u,'_blank')}};
 if(CONFIG.SERVER){
-  const pull=()=>api('/balance').then(r=>{balRub=Math.max(0,+r.rub||0);upd();renderPro()}).catch(()=>{});
-  pull();setInterval(pull,20000);
-  setInterval(()=>api('/orders').then(r=>(r.done||[]).forEach(completeOrder)).catch(()=>{}),15000);
+  refreshBalance();
+  setInterval(refreshBalance, 20000);
 }else{
   setInterval(()=>{const v=readBal();if(v!==balRub){saveBal();toast('Обнаружено изменение данных, баланс восстановлен')}},1500);
   if(tampered)setTimeout(()=>toast('Данные баланса были изменены, баланс сброшен'),1500);
