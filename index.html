@@ -488,11 +488,13 @@ $('#tb').onclick = async () => {
   try {
     const r = await fetch(CONFIG.SERVER, {
       method: 'POST',
-  headers: {
-  'Content-Type': 'application/json',
-  'apikey': 'sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3',
-  'Authorization': 'Bearer sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3'
-},
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': 'sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3',
+        'Authorization': 'Bearer sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3'
+      },
+      body: JSON.stringify({ action: 'topup', stars, initData: tg.initData })
+    });
     const d = await r.json();
     if (!d.url) { $('#e3').textContent = d.error || 'Ошибка сервера'; return; }
     tg.openInvoice(d.url, (st) => {
@@ -512,11 +514,13 @@ async function refreshBalance() {
   try {
     const r = await fetch(CONFIG.SERVER, {
       method: 'POST',
-   headers: {
-  'Content-Type': 'application/json',
-  'apikey': 'sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3',
-  'Authorization': 'Bearer sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3'
-},
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': 'sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3',
+        'Authorization': 'Bearer sb_publishable_Gg3LEIO-hequGbxdxzu4IQ_02MRg3t3'
+      },
+      body: JSON.stringify({ action: 'balance', initData: tg.initData })
+    });
     const d = await r.json();
     balRub = Number(d.rub || 0);
     upd(); renderPro();
