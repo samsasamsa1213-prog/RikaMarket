@@ -120,10 +120,10 @@ main::-webkit-scrollbar{display:none}
 .it .ib svg{display:block}.it .ib.w{color:var(--a)}
 .it h3{font-size:16px}.it p{font-size:13px;color:var(--mut);margin-top:2px}
 .it .st{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:12px;font-weight:700;padding:6px 10px 6px 8px;border-radius:99px;white-space:nowrap;background:none;border:none;font-family:inherit}
-.it .st.done{color:#c9d9ff;background:rgba(122,168,255,.12);border:1px solid rgba(122,168,255,.25)}
+.it .st.done{color:#8ee0a8;background:rgba(120,230,160,.12);border:1px solid rgba(120,230,160,.3)}
 .it .st.wait{color:#c9a96a;background:rgba(255,199,102,.08);border:1px solid rgba(255,199,102,.2)}
 .it .st.fail{color:#ffb3b3;background:rgba(255,123,123,.1);border:1px solid rgba(255,123,123,.25);cursor:pointer}
-.ck{flex:none}.ck circle{fill:rgba(122,168,255,.16);stroke:#9fbcff;stroke-width:2;stroke-dasharray:66;stroke-dashoffset:66;animation:dr .7s ease forwards}
+.ck{flex:none}.ck circle{fill:rgba(120,230,160,.2);stroke:#8ee0a8;stroke-width:2;stroke-dasharray:66;stroke-dashoffset:66;animation:dr .7s ease forwards}
 .ck path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;animation:dr .4s .55s ease forwards}
 .spn{flex:none;animation:rot 1s linear infinite}.spn circle{fill:none;stroke:#ffc766;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:28 40}
 @keyframes rot{to{transform:rotate(360deg)}}
@@ -213,7 +213,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 #adminBox{background:linear-gradient(160deg,rgba(255,199,102,.08),rgba(0,0,0,.2));border-color:rgba(255,199,102,.25)}
 #adminBox .btn.gold{height:48px;font-size:15px;width:auto;padding:0 22px}
 #adminBox p{font-size:13px;opacity:.8}
- .plane{animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{transform:translate(3px,-3px)}}
+.plane{animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{transform:translate(3px,-3px)}}
 .tm{text-align:left}.tm h2,.tm>p{text-align:center}
 .rules{margin:16px 0 8px;max-height:30vh;overflow:auto;padding:14px 16px;border-radius:16px;background:#04050a;border:1px solid var(--line);font-size:14px;line-height:1.5;color:#a8b3cc}
 .rules li{margin:0 0 9px 18px}.rules b{color:#fff}
@@ -473,6 +473,20 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   </div>
 </div></div>
 
+<!-- окно: подтверждение оплаты Stars -->
+<div class="ov" id="ovStarsPay" style="z-index:46"><div class="sheet">
+  <h2>Подтверждение оплаты</h2>
+  <div class="conv" style="margin-top:12px">
+    <div><small>Ты вводишь</small><b id="spStars">0 ★</b></div>
+    <svg class="i"><use href="#i-swap"/></svg>
+    <div><small>Зачислится</small><b id="spRub">0 ₽</b></div>
+  </div>
+  <p style="margin-top:12px;font-size:13px;color:var(--mut)">Оплата проходит через бота <b>@Rik_Market_bot</b>.</p>
+  <div class="err" id="eSp" style="min-height:20px;text-align:center"></div>
+  <button class="btn" id="spPay" style="margin-top:6px">Оплатить</button>
+  <button class="ghost" id="spBack" style="margin-top:12px;width:100%">Назад</button>
+</div></div>
+
 <!-- продажа звёзд -->
 <div class="ov" id="ovStar" style="z-index:45"><div class="sheet">
   <div id="st-step1">
@@ -525,6 +539,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   <div id="usrBody"></div>
   <button class="ghost" id="usrClose" style="margin-top:14px;width:100%">Закрыть</button>
 </div></div>
+
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -575,7 +590,7 @@ function go(n){
   $('#bar').style.transform=`translateX(${n*100}%)`;
   $('#ttl').textContent=names[n];
   $('main').scrollTop=0;
-  if(n===1)renderHist();
+  if(n===1){renderHist();pullOrders()}
   if(n===2){renderPro();requestAnimationFrame(setPill)}
   hap('light');
 }
@@ -641,28 +656,38 @@ $('#cb').onclick = async () => {
   }
 };
 
-$('#tb').onclick = async () => {
-  const stars = Math.floor(+$('#ta').value || 0);
-  if (stars < 1) { $('#e3').textContent = 'Минимум 1 звезда'; return; }
-  $('#e3').textContent = '';
-  try {
-    const d = await api('topup', { stars });
-    if (!d.url) { $('#e3').textContent = d.error || 'Ошибка сервера'; return; }
-    tg.openInvoice(d.url, (st) => {
-      if (st === 'paid') {
+/* ---- Подтверждение оплаты Stars ---- */
+let payStars=0;
+$('#tb').onclick=()=>{
+  const stars=Math.floor(+$('#ta').value||0);
+  if(stars<1){$('#e3').textContent='Минимум 1 звезда';return}
+  payStars=stars;
+  $('#spStars').textContent=stars+' ★';
+  $('#spRub').textContent=(stars*STAR_RUB).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽';
+  $('#eSp').textContent='';
+  $('#ovStarsPay').classList.add('on');
+};
+$('#spBack').onclick=()=>$('#ovStarsPay').classList.remove('on');
+$('#spPay').onclick=async()=>{
+  $('#eSp').textContent='Отправка…';
+  try{
+    const d=await api('topup',{stars:payStars});
+    if(!d.url){$('#eSp').textContent=d.error||'Ошибка сервера';return}
+    $('#eSp').textContent='';
+    tg.openInvoice(d.url,(st)=>{
+      if(st==='paid'){
+        $('#ovStarsPay').classList.remove('on');
         $('#ov2').classList.remove('on');
         toast('Оплата прошла, баланс обновляется');
-        setTimeout(refreshBalance, 2000);
-        setTimeout(refreshBalance, 6000);
-      } else if (st === 'failed') {
-        $('#e3').textContent = 'Оплата не прошла';
-      } else if (st === 'cancelled') {
-        $('#e3').textContent = 'Оплата отменена';
+        setTimeout(refreshBalance,2000);
+        setTimeout(refreshBalance,6000);
+      } else if(st==='failed'){
+        $('#eSp').textContent='Оплата не прошла';
+      } else if(st==='cancelled'){
+        $('#eSp').textContent='Оплата отменена';
       }
     });
-  } catch (e) {
-    $('#e3').textContent = 'Нет связи с сервером';
-  }
+  }catch(e){$('#eSp').textContent='Ошибка: '+e.message}
 };
 
 async function refreshBalance() {
@@ -748,10 +773,31 @@ function sheet(t,h){$('#mt').textContent=t;$('#mp').innerHTML=h;$('#ov').classLi
 $('#mc').onclick=()=>$('#ov').classList.remove('on');
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')$('#ov').classList.remove('on')});
 
+/* ---- Покупки: синхронизация с Supabase ---- */
+let ordersArr=[];
+async function pullOrders(){
+  if(!myId)return;
+  try{
+    const d=await api('my_orders');
+    ordersArr=d.orders||[];
+    buys=ordersArr.map(o=>({
+      id:o.id,
+      d:new Date(o.created_at).getTime(),
+      t:o.type==='bear'?'bear':(o.type==='star'?'star':'plus'),
+      title:o.type==='bear'?'Мишка от Рика':(o.type==='star'?'Продажа звёзд':'Пополнение'),
+      sub:o.type==='bear'?(o.payload||''):(o.type==='star'?`${o.stars||0} звёзд → ${o.gram||0} GRAM`:`${o.rub||0} ₽`),
+      s:o.status==='done'?'done':(o.status==='fail'?'fail':'wait'),
+      g:o.gram||0
+    }));
+    LS.set('rm3_buys',buys);
+    renderHist();renderPro();
+  }catch{}
+}
 function addBuy(o){
   o.id=Date.now()+''+Math.floor(Math.random()*999);
   o.d=Date.now();
   buys.unshift(o);LS.set('rm3_buys',buys);
+  setTimeout(pullOrders,1200);
   return o.id;
 }
 function renderHist(){
@@ -762,7 +808,7 @@ function renderHist(){
     const d=new Date(b.d).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
     let st;
     if(b.s==='done') st='<span class="st done"><svg class="ck" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.5l3.5 3.5L17 8.5"/></svg>Получено</span>';
-    else if(b.s==='fail') st='<button class="st fail" data-info="1">Оплата не прошла</button>';
+    else if(b.s==='fail') st='<button class="st fail" data-info="1">Отказано</button>';
     else st='<span class="st wait"><svg class="spn" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>В обработке</span>';
     return `<div class="it" style="animation-delay:${i*.04}s"><div class="ib ${b.t==='plus'?'w':''}"><svg width="34" height="34"><use href="${ic[b.t]}" width="34" height="34"/></svg></div><div><h3>${b.title}</h3><p>${esc(b.sub)} · ${d}</p></div>${st}</div>`;
   }).join('');
@@ -864,8 +910,8 @@ async function openOrder(id){
       <p>Статус: <b>${o.status}</b></p>
       <button class="btn gold" id="ordDone" style="margin-top:14px">Выполнено</button>
       <button class="btn" id="ordFail" style="margin-top:10px;background:linear-gradient(180deg,#ff8a8a,#d94b4b 60%,#b03636);box-shadow:0 5px 0 #7a2424">Отклонить</button>`;
-    $('#ordDone').onclick=async()=>{await api('admin_done',{id:o.id});toast('Отмечено как выполнено');$('#ovOrder').classList.remove('on');loadAdmBears();loadAdmGrams()};
-    $('#ordFail').onclick=async()=>{await api('admin_fail',{id:o.id});toast('Заявка отклонена');$('#ovOrder').classList.remove('on');loadAdmBears();loadAdmGrams()};
+    $('#ordDone').onclick=async()=>{await api('admin_done',{id:o.id});toast('Отмечено как выполнено');$('#ovOrder').classList.remove('on');loadAdmBears();loadAdmGrams();pullOrders()};
+    $('#ordFail').onclick=async()=>{await api('admin_fail',{id:o.id});toast('Заявка отклонена');$('#ovOrder').classList.remove('on');loadAdmBears();loadAdmGrams();pullOrders()};
   }catch(e){$('#ordBody').innerHTML='<div class="empty">Ошибка: '+esc(e.message)+'</div>'}
 }
 $('#ordClose').onclick=()=>$('#ovOrder').classList.remove('on');
@@ -890,7 +936,9 @@ $('#tok').onclick=()=>{if(!chks.every(x=>x.checked))return;accepted=true;LS.set(
 if(myId){
   api('user',{user:tg.initDataUnsafe.user}).catch(()=>{});
   refreshBalance();
+  pullOrders();
   setInterval(refreshBalance,20000);
+  setInterval(pullOrders,15000);
 }
 
 console.log('%cСтоп!','color:#ff6b6b;font-size:36px;font-weight:800','\nЕсли тебя просили сюда что-то вставить, это мошенники.');
