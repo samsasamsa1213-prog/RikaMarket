@@ -534,32 +534,34 @@ $('#cb').onclick = async () => {
 /* Telegram Stars */
 $('#tb').onclick = async () => {
   const stars = Math.floor(+$('#ta').value || 0);
-  if (stars < 1) { $('#e3').textContent = 'Минимум 1 звезда'; return; }
-  $('#e3').textContent = '';
+  const say = (m) => { $('#e3').textContent = m; toast(m); };
+  if (stars < 1) { say('Минимум 1 звезда'); return; }
+  if (!tg || !tg.initData) { say('Открой маркет через бота в Telegram'); return; }
+  say('Шаг 1: отправляю запрос…');
+  let d;
   try {
     const r = await fetch(CONFIG.SERVER, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'topup', stars, initData: tg.initData })
     });
-    const d = await r.json();
-    if (!d.url) { $('#e3').textContent = d.error || 'Ошибка сервера'; return; }
-     $('#e3').textContent = 'Открываю оплату…';
-    const done = (st) => {
-      if (st === 'paid') {
-        $('#ov2').classList.remove('on');
-        toast('Оплата прошла, баланс обновляется');
-        setTimeout(refreshBalance, 2000);
-        setTimeout(refreshBalance, 6000);
-      } else if (st === 'failed') $('#e3').textContent = 'Оплата не прошла';
-      else if (st === 'cancelled') $('#e3').textContent = 'Оплата отменена';
-    };
-    try { tg.openInvoice(d.url, done); } catch (e) { tg.openTelegramLink(d.url); }
-  } catch (e) {
-    $('#e3').textContent = 'Нет связи с сервером';
+    d = await r.json();
+  } catch (e) { say('Нет связи: ' + (e && e.message ? e.message : e)); return; }
+  if (!d.url) { say('Ответ сервера: ' + (d.error || JSON.stringify(d))); return; }
+  say('Шаг 2: счёт создан, открываю оплату…');
+  const done = (st) => {
+    if (st === 'paid') {
+      $('#ov2').classList.remove('on');
+      toast('Оплата прошла, баланс обновляется');
+      setTimeout(refreshBalance, 2000);
+      setTimeout(refreshBalance, 6000);
+    } else if (st === 'failed') say('Оплата не прошла');
+    else if (st === 'cancelled') say('Оплата отменена');
+  };
+  try { tg.openInvoice(d.url, done); }
+  catch (e) {
+    say('openInvoice не сработал: ' + (e && e.message ? e.message : e));
+    try { tg.openTelegramLink(d.url); } catch (e2) { say('Не открылось: ' + (e2 && e2.message ? e2.message : e2)); }
   }
 };
 
