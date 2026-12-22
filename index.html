@@ -283,7 +283,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 <div id="app">
   <div class="top"><h1><svg class="i" style="color:var(--a)"><use href="#i-shop"/></svg><span id="ttl">Каталог</span></h1></div>
   <main>
-    <!-- КАТАЛОГ -->
     <section class="tab on" id="t0">
       <div class="grid">
         <button class="tile" data-p="bear" style="--tc:rgba(224,168,106,.22)">
@@ -299,10 +298,8 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
       </div>
     </section>
 
-    <!-- ПОКУПКИ -->
     <section class="tab" id="t1"><div class="list" id="hist"></div></section>
 
-    <!-- ПРОФИЛЬ -->
     <section class="tab" id="t2">
       <div class="pro">
         <div class="av" id="av"></div>
@@ -354,7 +351,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   </nav>
 </div>
 
-<!-- страницы товаров -->
 <div id="pg">
   <div class="pgh">
     <button class="back" id="bk"><svg class="i"><use href="#i-back"/></svg></button>
@@ -395,7 +391,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   </div>
 </div>
 
-<!-- политика -->
 <div class="ov" id="terms" style="z-index:60"><div class="sheet tm">
   <h2>Политика маркета</h2><p>Прочитай правила и отметь все пункты, чтобы продолжить</p>
   <div class="rules"><ol>
@@ -414,7 +409,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 </div></div>
 <div id="toast"></div>
 
-<!-- окно: заявка -->
 <div class="ov" id="ov"><div class="sheet">
   <div class="ok"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 27-30"/></svg></div>
   <h2 id="mt">Заявка отправлена</h2><p id="mp"></p>
@@ -422,7 +416,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   <button class="btn" id="mc" style="margin-top:22px">Отлично</button>
 </div></div>
 
-<!-- окно: пополнение -->
 <div class="ov" id="ov2"><div class="sheet">
   <div id="m-list">
     <h2>Пополнить баланс</h2><p>Выбери способ пополнения</p>
@@ -487,7 +480,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   <button class="ghost" id="spBack" style="margin-top:12px;width:100%">Назад</button>
 </div></div>
 
-<!-- продажа звёзд -->
 <div class="ov" id="ovStar" style="z-index:45"><div class="sheet">
   <div id="st-step1">
     <h2>Продажа звёзд</h2>
@@ -514,7 +506,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   </div>
 </div></div>
 
-<!-- админ-панель -->
 <div class="ov" id="ovAdmin" style="z-index:55"><div class="sheet">
   <h2>Админ-панель</h2>
   <div class="segbig" style="margin-top:12px">
@@ -528,13 +519,11 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   <button class="ghost" id="admClose" style="margin-top:16px;width:100%">Закрыть</button>
 </div></div>
 
-<!-- карточка заявки -->
 <div class="ov" id="ovOrder" style="z-index:65"><div class="sheet">
   <div id="ordBody"></div>
   <button class="ghost" id="ordClose" style="margin-top:14px;width:100%">Закрыть</button>
 </div></div>
 
-<!-- карточка пользователя -->
 <div class="ov" id="ovUser" style="z-index:65"><div class="sheet">
   <div id="usrBody"></div>
   <button class="ghost" id="usrClose" style="margin-top:14px;width:100%">Закрыть</button>
@@ -773,7 +762,7 @@ function sheet(t,h){$('#mt').textContent=t;$('#mp').innerHTML=h;$('#ov').classLi
 $('#mc').onclick=()=>$('#ov').classList.remove('on');
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')$('#ov').classList.remove('on')});
 
-/* ---- Покупки: синхронизация с Supabase ---- */
+/* ---- Покупки ---- */
 let ordersArr=[];
 async function pullOrders(){
   if(!myId)return;
