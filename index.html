@@ -15,7 +15,6 @@ svg.i{width:1em;height:1em;display:block}
 button,input{font:inherit;color:inherit;border:0;outline:0;background:none}
 button{cursor:pointer}
 
-/* кнопки */
 .btn{position:relative;width:100%;height:58px;border-radius:18px;font-weight:800;font-size:17px;letter-spacing:.2px;color:#fff;overflow:hidden;
  background:linear-gradient(180deg,#6d93ff,#3b63ff 55%,#2d4fe0);
  box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -2px 0 rgba(0,0,0,.25) inset,0 5px 0 #1d33a0,0 12px 28px rgba(59,99,255,.4);
@@ -31,29 +30,29 @@ button{cursor:pointer}
 .ghost{height:46px;padding:0 20px;border-radius:15px;background:var(--sf);border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 3px 0 #05060a,0 8px 18px rgba(0,0,0,.5);font-weight:600;font-size:15px;transition:.15s}
 .ghost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
 
-/* приветствие (ускорено) */
-#splash{position:fixed;inset:0;z-index:50;background:#05060a;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
+/* приветствие */
+#splash{position:fixed;inset:0;z-index:50;background:#05060a;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s,visibility .45s}
 #splash.out{opacity:0;visibility:hidden}
-#splash:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 36% at 50% 38%,rgba(80,120,255,.28),transparent 70%)}
-.stage{perspective:900px;width:200px;height:200px;position:relative;margin-bottom:40px}
-.stage:after{content:"";position:absolute;left:8%;right:8%;bottom:-24px;height:22px;background:radial-gradient(ellipse,rgba(120,160,255,.55),transparent 70%);filter:blur(10px);animation:sh 3s ease-in-out infinite}
-@keyframes sh{50%{transform:scaleX(.72);opacity:.5}}
-.logo{position:absolute;inset:0;transform-style:preserve-3d;animation:lg 8s linear infinite}
-@keyframes lg{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
-.bl{position:absolute;left:50%;top:50%;width:40px;height:172px;margin:-86px 0 0 -20px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotateY(var(--r,0deg));opacity:.95}
-.bl.v{background:linear-gradient(180deg,#f4f8ff,#8fb0ff 45%,#2b3c85)}
-.bl.h{width:172px;height:40px;margin:-20px 0 0 -86px;background:linear-gradient(90deg,#2b3c85,#8fb0ff 55%,#f4f8ff)}
-.rg{position:absolute;inset:2px;border-radius:50%;border:1.5px solid rgba(160,190,255,.45);transform:rotateX(78deg);box-shadow:0 0 18px rgba(120,160,255,.25) inset}
-.rg2{position:absolute;inset:26px;border-radius:50%;border:1px solid rgba(255,199,102,.35);transform:rotateX(78deg)}
-.core{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d6,#ffc766 45%,#a8650f);box-shadow:0 0 46px rgba(255,199,102,.8);animation:cr 2.2s ease-in-out infinite}
-@keyframes cr{50%{transform:scale(1.14)}}
-.wel{text-align:center;font-size:26px;font-weight:700;line-height:1.2;padding:0 26px;letter-spacing:-.4px}
-.wel span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(12px);animation:wi .7s cubic-bezier(.2,.8,.2,1) forwards}
-.wel .m{display:block;font-size:44px;font-weight:900;margin-top:4px;background:linear-gradient(180deg,#fff,#9db4ff 60%,#5b7dff);-webkit-background-clip:text;background-clip:text;color:transparent;animation-delay:.6s}
+#splash:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 36% at 50% 38%,rgba(80,120,255,.3),transparent 70%)}
+.stage{perspective:1000px;width:200px;height:200px;position:relative;margin-bottom:38px}
+.stage:after{content:"";position:absolute;left:6%;right:6%;bottom:-22px;height:20px;background:radial-gradient(ellipse,rgba(120,160,255,.6),transparent 70%);filter:blur(12px);animation:sh 3.2s ease-in-out infinite}
+@keyframes sh{50%{transform:scaleX(.7);opacity:.45}}
+.logo{position:absolute;inset:0;transform-style:preserve-3d;animation:lg 7s linear infinite;filter:drop-shadow(0 0 22px rgba(90,130,255,.35))}
+@keyframes lg{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.bl{position:absolute;left:50%;top:50%;width:38px;height:166px;margin:-83px 0 0 -19px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotateY(var(--r,0deg));opacity:.96}
+.bl.v{background:linear-gradient(180deg,#ffffff,#9cbcff 42%,#2c3f8f)}
+.bl.h{width:166px;height:38px;margin:-19px 0 0 -83px;background:linear-gradient(90deg,#2c3f8f,#9cbcff 55%,#ffffff)}
+.rg{position:absolute;inset:0;border-radius:50%;border:1.6px solid rgba(160,190,255,.5);transform:rotateX(78deg);box-shadow:0 0 20px rgba(120,160,255,.3) inset,0 0 22px rgba(120,160,255,.25)}
+.rg2{position:absolute;inset:24px;border-radius:50%;border:1px solid rgba(255,199,102,.45);transform:rotateX(78deg);box-shadow:0 0 16px rgba(255,199,102,.25)}
+.core{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e0,#ffc766 45%,#a8650f);box-shadow:0 0 48px rgba(255,199,102,.85),0 0 90px rgba(255,199,102,.35);animation:cr 2.4s ease-in-out infinite}
+@keyframes cr{50%{transform:scale(1.15)}}
+.wel{text-align:center;font-size:25px;font-weight:700;line-height:1.2;padding:0 26px;letter-spacing:-.4px}
+.wel span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);animation:wi .55s cubic-bezier(.2,.8,.2,1) forwards}
+.wel .m{display:block;font-size:42px;font-weight:900;margin-top:4px;background:linear-gradient(180deg,#fff,#9db4ff 60%,#5b7dff);-webkit-background-clip:text;background-clip:text;color:transparent;animation-delay:.45s}
 @keyframes wi{to{opacity:1;filter:blur(0);transform:none}}
-.enter{position:absolute;bottom:calc(34px + env(safe-area-inset-bottom));width:230px;opacity:0;animation:wi .7s 1.2s forwards}
+.enter{position:absolute;bottom:calc(72px + env(safe-area-inset-bottom));width:230px;opacity:0;animation:wi .6s .9s forwards}
+.splash-note{position:absolute;bottom:calc(34px + env(safe-area-inset-bottom));font-size:12px;color:var(--mut);opacity:0;animation:wi .7s 1.2s forwards;letter-spacing:.3px}
 
-/* приложение */
 #app{position:fixed;inset:0;display:flex;flex-direction:column;opacity:0;transition:opacity .5s .1s}
 #app.on{opacity:1}
 .top{padding:calc(16px + env(safe-area-inset-top)) 20px 8px}
@@ -79,7 +78,6 @@ main::-webkit-scrollbar{display:none}
 @keyframes ld{to{transform:translateX(150%)}}
 .badge{position:absolute;right:14px;top:14px;z-index:1;font-size:11px;font-weight:800;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--line);letter-spacing:.5px}
 
-/* страница товара */
 #pg{position:fixed;inset:0;z-index:20;background:var(--bg);transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.9,.2,1);display:flex;flex-direction:column;overflow-y:auto}
 #pg:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(70% 38% at 50% 0%,rgba(80,120,255,.22),transparent 70%)}
 #pg.on{transform:none}
@@ -113,13 +111,11 @@ main::-webkit-scrollbar{display:none}
 .steps div{display:flex;gap:12px;align-items:center;font-size:14px;color:#a8b3cc}
 .steps i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:var(--a);background:rgba(122,168,255,.12);border:1px solid rgba(122,168,255,.25)}
 
-/* переключатель способа продажи */
 .segbig{display:flex;padding:4px;border-radius:16px;background:#0a0d14;border:1px solid var(--line);margin-top:14px}
 .segbig button{flex:1;height:44px;border-radius:12px;font-size:14px;font-weight:700;color:#8a95b0;transition:.25s}
 .segbig button.a{color:#fff;background:linear-gradient(180deg,#6d93ff,#3b63ff);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 3px 0 #1d33a0}
 .segbig button:active{transform:translateY(2px)}
 
-/* покупки, профиль */
 .list{display:flex;flex-direction:column;gap:10px}
 .it{display:flex;gap:14px;align-items:center;padding:14px;border-radius:22px;background:var(--sf);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.45);animation:tin .45s both}
 .it .ib{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);overflow:hidden}
@@ -161,14 +157,13 @@ main::-webkit-scrollbar{display:none}
 .stats div{padding:16px;text-align:center;border-radius:22px;background:var(--sf);border:1px solid var(--line)}
 .stats b{font-size:26px;display:block;color:var(--a)}.stats small{color:var(--mut)}
 
-/* канал */
-.chan{margin-top:14px;position:relative;overflow:hidden;padding:18px;border-radius:22px;background:linear-gradient(135deg,rgba(122,168,255,.16),rgba(59,99,255,.06) 60%),var(--sf);border:1px solid rgba(122,168,255,.28);text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.chan{margin-top:14px;position:relative;overflow:hidden;padding:16px;border-radius:22px;background:linear-gradient(135deg,rgba(122,168,255,.16),rgba(59,99,255,.06) 60%),var(--sf);border:1px solid rgba(122,168,255,.28);text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.5)}
 .chan:before{content:"";position:absolute;inset:-40% -20%;background:radial-gradient(circle at 50% 50%,rgba(122,168,255,.18),transparent 60%);animation:chp 5s ease-in-out infinite}
 @keyframes chp{50%{transform:scale(1.15);opacity:.7}}
 .chan>*{position:relative}
 .chan b{display:block;font-size:17px}
 .chan small{display:block;color:var(--mut);margin-top:4px;font-size:13px}
-.chan .btn{margin-top:14px}
+.chan .btn{margin-top:12px}
 
 nav{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:72px;display:grid;grid-template-columns:repeat(3,1fr);padding:6px;border-radius:32px;background:rgba(14,17,25,.78);border:1px solid var(--line);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 16px 50px rgba(0,0,0,.85);z-index:5}
 nav .bar{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:26px;background:linear-gradient(180deg,#232a3c,#151a27);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 4px 10px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.3,1.25,.5,1)}
@@ -176,7 +171,6 @@ nav button{position:relative;display:flex;flex-direction:column;align-items:cent
 nav button .i{font-size:25px;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 nav button.a{color:var(--tx)}nav button.a .i{transform:translateY(-1px) scale(1.12);color:var(--a)}
 
-/* окна */
 .ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:.4s}
 .ov.on{opacity:1;visibility:visible}
 .sheet{width:100%;max-width:520px;padding:32px 22px calc(26px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;text-align:center;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,1,.3,1);background:linear-gradient(180deg,#171c2a,#080a11);border:1px solid var(--line);border-bottom:0;position:relative;overflow:hidden;max-height:92vh;overflow-y:auto}
@@ -193,7 +187,6 @@ nav button.a{color:var(--tx)}nav button.a .i{transform:translateY(-1px) scale(1.
 .sg{margin-top:18px;color:var(--mut);font-style:italic;font-size:15px}
 .sg b{display:block;font-style:normal;font-size:21px;margin-top:2px;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* анимации иконок */
 .ear{transform-box:fill-box;transform-origin:center;animation:er 3s ease-in-out infinite}.ear.r{animation-delay:.4s}
 @keyframes er{45%,55%{transform:rotate(-10deg) scale(1.08)}}
 .eye{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}
@@ -213,9 +206,15 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 @keyframes bg{50%{filter:brightness(1.12)}}
 .wv{transform-box:fill-box;transform-origin:20% 15%;animation:wv 3.4s ease-in-out infinite}
 @keyframes wv{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(6deg)}94%{transform:rotate(-10deg)}}
-.own{margin-top:14px;padding:18px;border-radius:22px;background:var(--sf);border:1px solid var(--line);text-align:center}
-.own p{color:var(--mut);font-size:14px}.own p b{color:var(--tx)}
-.own .btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.own{margin-top:14px;padding:16px;border-radius:22px;background:var(--sf);border:1px solid var(--line);text-align:center}
+.own p{color:var(--mut);font-size:13px}.own p b{color:var(--tx)}
+.own .btn,.chan .btn{width:auto;height:48px;padding:0 22px;font-size:15px;border-radius:15px;margin-left:auto;margin-right:auto;box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 4px 0 #1d33a0,0 8px 20px rgba(59,99,255,.35)}
+.own .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.own .btn:active,.chan .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 1px 0 #1d33a0}
+.own .plane{width:18px;height:18px}
+#adminBox{background:linear-gradient(160deg,rgba(255,199,102,.08),rgba(0,0,0,.2));border-color:rgba(255,199,102,.25)}
+#adminBox .btn.gold{height:48px;font-size:15px;width:auto;padding:0 22px}
+#adminBox p{font-size:13px;opacity:.8}
 .plane{animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{transform:translate(3px,-3px)}}
 .tm{text-align:left}.tm h2,.tm>p{text-align:center}
 .rules{margin:16px 0 8px;max-height:30vh;overflow:auto;padding:14px 16px;border-radius:16px;background:#04050a;border:1px solid var(--line);font-size:14px;line-height:1.5;color:#a8b3cc}
@@ -278,8 +277,9 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 <!-- приветствие -->
 <div id="splash">
   <div class="stage"><div class="logo"><i class="rg"></i><i class="rg2"></i><i class="core"></i></div></div>
-  <div class="wel"><span style="animation-delay:.15s">Добро пожаловать</span> <span style="animation-delay:.4s">на маркет</span><span class="m">от Рика</span></div>
+  <div class="wel"><span style="animation-delay:.1s">Добро пожаловать</span> <span style="animation-delay:.35s">на маркет</span><span class="m">от Рика</span></div>
   <button class="btn enter" id="enter">Войти в маркет</button>
+  <div class="splash-note">Переводим вас в маркет…</div>
 </div>
 
 <div id="app">
@@ -327,14 +327,14 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
         <div><b id="s1">0</b><small>операций</small></div>
       </div>
 
-      <!-- подписка на канал -->
+      <!-- канал -->
       <div class="chan">
         <b>Канал Рика</b>
         <small>Новости маркета, раздачи и обновления</small>
         <button class="btn" id="chanBtn">Подписаться на канал</button>
       </div>
 
-      <!-- админ-кнопка (только для ADMIN_ID) -->
+      <!-- админ -->
       <div class="own" id="adminBox" style="display:none">
         <p>Админ-панель</p>
         <button class="btn gold" id="adminBtn">Открыть админ-панель</button>
@@ -365,7 +365,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
     <h2 id="pt">Товар</h2>
   </div>
   <div class="pbody">
-    <!-- МИШКА -->
     <div id="p-bear" style="display:none">
       <div class="hero"><div><svg style="width:100%;height:100%"><use href="#i-bear"/></svg></div></div>
       <p class="pt"><b>Мишка от Рика</b> придёт к тебе подарком в Telegram. Укажи юзернейм, на который его отправить.</p>
@@ -381,7 +380,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
       </div>
     </div>
 
-    <!-- ПРОДАЖА ЗВЁЗД -->
     <div id="p-star" style="display:none">
       <div class="hero"><div><svg style="width:100%;height:100%"><use href="#i-star"/></svg></div></div>
       <p class="pt">Продай Telegram Stars и получи <b>GRAM</b>.<br>Курс: <b>100 звёзд = 1 GRAM</b>, минимум 100.</p>
@@ -401,7 +399,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   </div>
 </div>
 
-<!-- политика маркета -->
+<!-- политика -->
 <div class="ov" id="terms" style="z-index:60"><div class="sheet tm">
   <h2>Политика маркета</h2><p>Прочитай правила и отметь все пункты, чтобы продолжить</p>
   <div class="rules"><ol>
@@ -480,7 +478,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   </div>
 </div></div>
 
-<!-- окно: продажа звёзд (выбор способа) -->
+<!-- продажа звёзд -->
 <div class="ov" id="ovStar" style="z-index:45"><div class="sheet">
   <div id="st-step1">
     <h2>Продажа звёзд</h2>
@@ -510,7 +508,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   </div>
 </div></div>
 
-<!-- окно: админ-панель -->
+<!-- админ-панель -->
 <div class="ov" id="ovAdmin" style="z-index:55"><div class="sheet">
   <h2>Админ-панель</h2>
   <div class="segbig" style="margin-top:12px">
@@ -522,17 +520,18 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   <button class="ghost" id="admClose" style="margin-top:16px;width:100%">Закрыть</button>
 </div></div>
 
-<!-- окно: карточка заявки (админ) -->
+<!-- карточка заявки -->
 <div class="ov" id="ovOrder" style="z-index:65"><div class="sheet">
   <div id="ordBody"></div>
   <button class="ghost" id="ordClose" style="margin-top:14px;width:100%">Закрыть</button>
 </div></div>
 
-<!-- окно: карточка пользователя (админ) -->
+<!-- карточка пользователя -->
 <div class="ov" id="ovUser" style="z-index:65"><div class="sheet">
   <div id="usrBody"></div>
   <button class="ghost" id="usrClose" style="margin-top:14px;width:100%">Закрыть</button>
 </div></div>
+
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -573,7 +572,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 let entered=false;
 function enter(){if(entered)return;entered=true;$('#splash').classList.add('out');$('#app').classList.add('on');setTimeout(()=>{const s=$('#splash');s&&s.remove()},600)}
 const gate=()=>accepted?enter():showTerms();
-$('#enter').onclick=gate;setTimeout(gate,6000);
+$('#enter').onclick=gate;setTimeout(gate,4500);
 
 const names=['Каталог','Покупки','Профиль'];
 $$('nav button').forEach(b=>b.onclick=()=>go(+b.dataset.t));
@@ -771,7 +770,6 @@ $('#rr').onclick=()=>{seed=Math.floor(Math.random()*1e6)+1;LS.set('rm2_av',seed)
 $('#chanBtn').onclick=()=>{try{tg&&tg.openTelegramLink?tg.openTelegramLink(CONFIG.CHANNEL):window.open(CONFIG.CHANNEL,'_blank')}catch(e){window.open(CONFIG.CHANNEL,'_blank')}};
 $('#owner').onclick=()=>{const u='https://t.me/userrik';try{tg&&tg.openTelegramLink?tg.openTelegramLink(u):window.open(u,'_blank')}catch(e){window.open(u,'_blank')}};
 
-/* АДМИН-ПАНЕЛЬ */
 $('#adminBtn').onclick=()=>{$('#ovAdmin').classList.add('on');loadAdmBears()};
 $('#admClose').onclick=()=>$('#ovAdmin').classList.remove('on');
 $('#ovAdmin').addEventListener('click',e=>{if(e.target.id==='ovAdmin')$('#ovAdmin').classList.remove('on')});
@@ -782,12 +780,17 @@ async function loadAdmBears(){
   const box=$('#adm-bears');box.innerHTML='<div class="empty">Загрузка…</div>';
   try{
     const d=await api('admin_orders');
-    const arr=(d.orders||[]).filter(o=>o.status!=='done');
+    const arr=(d.orders||[]).filter(o=>o.status!=='done'&&o.status!=='fail');
     if(!arr.length){box.innerHTML='<div class="empty">Заявок нет</div>';return}
     box.innerHTML=arr.map(o=>{
       const t=o.type==='bear'?'Мишка':(o.type==='star'?'Звёзды':'Пополнение');
-      const sub=o.type==='bear'?o.payload:(o.type==='star'?o.stars+' ★ → '+o.gram+' GRAM':o.rub+' ₽');
-      return `<div class="it" data-id="${o.id}" style="cursor:pointer"><div class="ib"><svg width="30" height="30"><use href="#i-box" width="30" height="30"/></svg></div><div><h3>${t}</h3><p>${esc(String(sub||''))}</p></div><span class="st wait">Открыть</span></div>`;
+      let sub='';
+      if(o.type==='bear')sub=o.payload||'';
+      else if(o.type==='star'){
+        let p={};try{p=JSON.parse(o.payload||'{}')}catch{}
+        sub=`${o.stars||0} ★ → ${o.gram||0} GRAM · @${p.username||''}`;
+      } else sub=(o.rub||0)+' ₽';
+      return `<div class="it" data-id="${o.id}" style="cursor:pointer"><div class="ib"><svg width="30" height="30"><use href="#i-box" width="30" height="30"/></svg></div><div><h3>${t}</h3><p>${esc(String(sub))}</p></div><span class="st wait">Открыть</span></div>`;
     }).join('');
     $$('#adm-bears .it').forEach(el=>el.onclick=()=>openOrder(el.dataset.id));
   }catch(e){box.innerHTML='<div class="empty">Ошибка: '+esc(e.message)+'</div>'}
@@ -800,7 +803,7 @@ async function loadAdmUsers(){
     const arr=d.users||[];
     if(!arr.length){box.innerHTML='<div class="empty">Пользователей нет</div>';return}
     box.innerHTML=arr.map(u=>{
-      return `<div class="it" data-id="${u.id}" style="cursor:pointer"><div class="ib w"><svg width="30" height="30"><use href="#i-user" width="30" height="30"/></svg></div><div><h3>${esc(u.first_name||'')} ${esc(u.last_name||'')}</h3><p>${u.username?'@'+esc(u.username):'ID '+u.id}</p></div><span class="st done">ID ${u.id}</span></div>`;
+      return `<div class="it" data-id="${u.id}" style="cursor:pointer"><div class="ib w"><svg width="30" height="30"><use href="#i-user" width="30" height="30"/></svg></div><div><h3>${esc((u.first_name||'')+' '+(u.last_name||''))}</h3><p>${u.username?'@'+esc(u.username):'ID '+u.id}</p></div><span class="st done">ID ${u.id}</span></div>`;
     }).join('');
     $$('#adm-users .it').forEach(el=>el.onclick=()=>openUser(el.dataset.id,arr));
   }catch(e){box.innerHTML='<div class="empty">Ошибка: '+esc(e.message)+'</div>'}
@@ -813,18 +816,17 @@ async function openOrder(id){
     const d=await api('admin_order',{id});
     const o=d.order;
     const t=o.type==='bear'?'Мишка от Рика':(o.type==='star'?'Продажа звёзд':'Пополнение');
-    const payload=o.payload||'';
     let extra='';
     if(o.type==='star'){
-      let p={};try{p=JSON.parse(payload)}catch{}
+      let p={};try{p=JSON.parse(o.payload||'{}')}catch{}
       extra=`<div class="conv" style="margin-top:10px"><div><small>Звёзды</small><b>${o.stars||0}</b></div><svg class="i"><use href="#i-swap"/></svg><div><small>GRAM</small><b>${o.gram||0}</b></div></div>
       <p style="margin-top:10px">Юзер: <b>@${esc(p.username||'')}</b></p>
       <p>Кошелёк: <b>${esc(p.wallet||'')}</b></p>
       <p>Способ: <b>${p.mode==='bal'?'С баланса':'Оплата боту'}</b></p>`;
     }else if(o.type==='bear'){
-      extra=`<p style="margin-top:10px">Отправить на: <b>${esc(payload)}</b></p>`;
+      extra=`<p style="margin-top:10px">Отправить на: <b>${esc(o.payload||'')}</b></p>`;
     }else{
-      extra=`<p style="margin-top:10px">Сумма: <b>${o.rub} ₽</b></p>`;
+      extra=`<p style="margin-top:10px">Сумма: <b>${o.rub||0} ₽</b></p>`;
     }
     $('#ordBody').innerHTML=`<h2>${t}</h2>
       <p>Пользователь ID: <b>${o.user_id}</b></p>
@@ -841,7 +843,7 @@ $('#ordClose').onclick=()=>$('#ovOrder').classList.remove('on');
 function openUser(id,arr){
   const u=arr.find(x=>String(x.id)===String(id));
   if(!u)return;
-  $('#usrBody').innerHTML=`<h2>${esc(u.first_name||'')} ${esc(u.last_name||'')}</h2>
+  $('#usrBody').innerHTML=`<h2>${esc((u.first_name||'')+' '+(u.last_name||''))}</h2>
     <p style="margin-top:10px">ID: <b>${u.id}</b></p>
     <p>Username: <b>${u.username?'@'+esc(u.username):'—'}</b></p>
     <p>Последний визит: <b>${new Date(u.last_seen).toLocaleString('ru-RU')}</b></p>`;
