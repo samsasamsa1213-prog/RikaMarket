@@ -547,15 +547,17 @@ $('#tb').onclick = async () => {
     });
     const d = await r.json();
     if (!d.url) { $('#e3').textContent = d.error || 'Ошибка сервера'; return; }
-    tg.openInvoice(d.url, (st) => {
+     $('#e3').textContent = 'Открываю оплату…';
+    const done = (st) => {
       if (st === 'paid') {
         $('#ov2').classList.remove('on');
         toast('Оплата прошла, баланс обновляется');
         setTimeout(refreshBalance, 2000);
-      } else if (st === 'failed') {
-        $('#e3').textContent = 'Оплата не прошла';
-      }
-    });
+        setTimeout(refreshBalance, 6000);
+      } else if (st === 'failed') $('#e3').textContent = 'Оплата не прошла';
+      else if (st === 'cancelled') $('#e3').textContent = 'Оплата отменена';
+    };
+    try { tg.openInvoice(d.url, done); } catch (e) { tg.openTelegramLink(d.url); }
   } catch (e) {
     $('#e3').textContent = 'Нет связи с сервером';
   }
