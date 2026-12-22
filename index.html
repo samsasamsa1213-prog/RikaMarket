@@ -30,21 +30,20 @@ button{cursor:pointer}
 .ghost{height:46px;padding:0 20px;border-radius:15px;background:var(--sf);border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 3px 0 #05060a,0 8px 18px rgba(0,0,0,.5);font-weight:600;font-size:15px;transition:.15s}
 .ghost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
 
-/* приветствие */
+/* приветствие — 3D звезда */
 #splash{position:fixed;inset:0;z-index:50;background:#05060a;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s,visibility .45s}
 #splash.out{opacity:0;visibility:hidden}
 #splash:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 36% at 50% 38%,rgba(80,120,255,.3),transparent 70%)}
-.stage{perspective:1000px;width:200px;height:200px;position:relative;margin-bottom:38px}
+.stage{perspective:1000px;width:210px;height:210px;position:relative;margin-bottom:38px;transform-style:preserve-3d}
 .stage:after{content:"";position:absolute;left:6%;right:6%;bottom:-22px;height:20px;background:radial-gradient(ellipse,rgba(120,160,255,.6),transparent 70%);filter:blur(12px);animation:sh 3.2s ease-in-out infinite}
 @keyframes sh{50%{transform:scaleX(.7);opacity:.45}}
-.logo{position:absolute;inset:0;transform-style:preserve-3d;animation:lg 7s linear infinite;filter:drop-shadow(0 0 22px rgba(90,130,255,.35))}
-@keyframes lg{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
-.bl{position:absolute;left:50%;top:50%;width:38px;height:166px;margin:-83px 0 0 -19px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotateY(var(--r,0deg));opacity:.96}
-.bl.v{background:linear-gradient(180deg,#ffffff,#9cbcff 42%,#2c3f8f)}
-.bl.h{width:166px;height:38px;margin:-19px 0 0 -83px;background:linear-gradient(90deg,#2c3f8f,#9cbcff 55%,#ffffff)}
-.rg{position:absolute;inset:0;border-radius:50%;border:1.6px solid rgba(160,190,255,.5);transform:rotateX(78deg);box-shadow:0 0 20px rgba(120,160,255,.3) inset,0 0 22px rgba(120,160,255,.25)}
-.rg2{position:absolute;inset:24px;border-radius:50%;border:1px solid rgba(255,199,102,.45);transform:rotateX(78deg);box-shadow:0 0 16px rgba(255,199,102,.25)}
-.core{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e0,#ffc766 45%,#a8650f);box-shadow:0 0 48px rgba(255,199,102,.85),0 0 90px rgba(255,199,102,.35);animation:cr 2.4s ease-in-out infinite}
+.logo{position:absolute;inset:0;transform-style:preserve-3d;animation:lg 7s linear infinite}
+@keyframes lg{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.core{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;transform-style:preserve-3d;
+ background:radial-gradient(circle at 35% 30%,#fff8e0,#ffc766 45%,#a8650f);
+ box-shadow:0 0 48px rgba(255,199,102,.85),0 0 90px rgba(255,199,102,.35);
+ animation:cr 2.4s ease-in-out infinite}
+.core svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 16px rgba(255,199,102,.6))}
 @keyframes cr{50%{transform:scale(1.15)}}
 .wel{text-align:center;font-size:25px;font-weight:700;line-height:1.2;padding:0 26px;letter-spacing:-.4px}
 .wel span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);animation:wi .55s cubic-bezier(.2,.8,.2,1) forwards}
@@ -121,10 +120,10 @@ main::-webkit-scrollbar{display:none}
 .it .ib{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);overflow:hidden}
 .it .ib svg{display:block}.it .ib.w{color:var(--a)}
 .it h3{font-size:16px}.it p{font-size:13px;color:var(--mut);margin-top:2px}
-.it .st{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:12px;font-weight:700;padding:6px 10px 6px 8px;border-radius:99px;white-space:nowrap}
+.it .st{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:12px;font-weight:700;padding:6px 10px 6px 8px;border-radius:99px;white-space:nowrap;background:none;border:none;font-family:inherit}
 .it .st.done{color:#c9d9ff;background:rgba(122,168,255,.12);border:1px solid rgba(122,168,255,.25)}
 .it .st.wait{color:#c9a96a;background:rgba(255,199,102,.08);border:1px solid rgba(255,199,102,.2)}
-.it .st.fail{color:#ffb3b3;background:rgba(255,123,123,.1);border:1px solid rgba(255,123,123,.25)}
+.it .st.fail{color:#ffb3b3;background:rgba(255,123,123,.1);border:1px solid rgba(255,123,123,.25);cursor:pointer}
 .ck{flex:none}.ck circle{fill:rgba(122,168,255,.16);stroke:#9fbcff;stroke-width:2;stroke-dasharray:66;stroke-dashoffset:66;animation:dr .7s ease forwards}
 .ck path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;animation:dr .4s .55s ease forwards}
 .spn{flex:none;animation:rot 1s linear infinite}.spn circle{fill:none;stroke:#ffc766;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:28 40}
@@ -276,7 +275,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 
 <!-- приветствие -->
 <div id="splash">
-  <div class="stage"><div class="logo"><i class="rg"></i><i class="rg2"></i><i class="core"></i></div></div>
+  <div class="stage"><div class="logo"><i class="core"><svg viewBox="0 0 48 48"><path d="M24 4l5.8 12.6 13.7 1.6-10.2 9.3 2.8 13.6L24 34.2 11.9 41.1l2.8-13.6L4.5 18.2l13.7-1.6z" fill="url(#gs)" stroke="#fff3c9" stroke-width="1.5" stroke-linejoin="round"/></svg></i></div></div>
   <div class="wel"><span style="animation-delay:.1s">Добро пожаловать</span> <span style="animation-delay:.35s">на маркет</span><span class="m">от Рика</span></div>
   <button class="btn enter" id="enter">Войти в маркет</button>
   <div class="splash-note">Переводим вас в маркет…</div>
@@ -327,14 +326,12 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
         <div><b id="s1">0</b><small>операций</small></div>
       </div>
 
-      <!-- канал -->
       <div class="chan">
         <b>Канал Рика</b>
         <small>Новости маркета, раздачи и обновления</small>
         <button class="btn" id="chanBtn">Подписаться на канал</button>
       </div>
 
-      <!-- админ -->
       <div class="own" id="adminBox" style="display:none">
         <p>Админ-панель</p>
         <button class="btn gold" id="adminBtn">Открыть админ-панель</button>
@@ -382,7 +379,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 
     <div id="p-star" style="display:none">
       <div class="hero"><div><svg style="width:100%;height:100%"><use href="#i-star"/></svg></div></div>
-      <p class="pt">Продай Telegram Stars и получи <b>GRAM</b>.<br>Курс: <b>100 звёзд = 1 GRAM</b>, минимум 100.</p>
+      <p class="pt">Продай Telegram Stars и получи <b>GRAM</b>.<br>Курс: <b>100 звёзд = 1 GRAM</b>, минимум 100, максимум 20000.</p>
       <div class="panel">
         <label class="field"><span><svg class="i" style="width:24px;height:24px"><use href="#i-star"/></svg></span><input id="st" type="number" inputmode="numeric" placeholder="Сколько звёзд продать" min="0"></label>
         <div class="chips"><button data-n="100">100</button><button data-n="500">500</button><button data-n="1000">1000</button><button data-n="5000">5000</button></div>
@@ -407,12 +404,12 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
     <li><b>Заявки.</b> Обрабатываются вручную, обычно в течение 24 часов. Статус виден во вкладке «Покупки».</li>
     <li><b>Юзернейм.</b> Проверяй его перед отправкой: ошибочный юзернейм мы исправить не можем.</li>
     <li><b>Курс.</b> 100 звёзд = 1 GRAM. Курс TON меняется, итоговая сумма фиксируется в момент заявки.</li>
-    <li><b>Возврат.</b> Выполненные заказы не возвращаются.</li>
-    <li><b>Запрещено.</b> Обман, взлом и попытки менять баланс. Нарушителей блокируем без возврата.</li>
+    <li><b>Возврат.</b> Возврат возможен по запросу через владельца @userrik.</li>
+    <li><b>Запрещено.</b> Обман, взлом и попытки менять баланс. Нарушителей блокируем.</li>
     <li><b>Связь.</b> Вопросы пиши владельцу @userrik.</li>
   </ol></div>
   <label class="chk"><input type="checkbox"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Я прочитал(а) политику маркета</span></label>
-  <label class="chk"><input type="checkbox"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Я согласен(на), что выполненные заказы не возвращаются</span></label>
+  <label class="chk"><input type="checkbox"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Я согласен(на), что возврат возможен через @userrik</span></label>
   <label class="chk"><input type="checkbox"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Я проверю юзернейм и сумму перед отправкой заявки</span></label>
   <button class="btn" id="tok" disabled>Принять и войти</button>
 </div></div>
@@ -483,12 +480,9 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   <div id="st-step1">
     <h2>Продажа звёзд</h2>
     <p>Ты продаёшь <b id="stQty">0</b> звёзд и получаешь <b id="stGram">0</b> GRAM</p>
-    <div class="segbig">
-      <button id="stBal" class="a">Списать с баланса</button>
-      <button id="stPay">Оплатить боту</button>
-    </div>
+    <p style="margin-top:10px;font-size:13px;color:var(--mut)">Оплата проходит через бота <b>@Rik_MarketP_bot</b>. Заявка появится после подтверждения оплаты.</p>
     <div class="err" id="e5"></div>
-    <button class="btn gold" id="stNext" style="margin-top:14px">Продолжить</button>
+    <button class="btn gold" id="stNext" style="margin-top:14px">Оплатить боту</button>
     <button class="ghost" id="stCancel" style="margin-top:12px;width:100%">Отмена</button>
   </div>
 
@@ -501,10 +495,10 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
     </div>
     <label class="field" style="margin-top:14px"><span>@</span><input id="stUser" placeholder="твой Telegram username" autocomplete="off" autocapitalize="off" maxlength="32"></label>
     <label class="field" style="margin-top:10px"><span><svg class="i" style="width:22px;height:22px"><use href="#i-wallet"/></svg></span><input id="stWallet" placeholder="адрес кошелька TON" autocomplete="off" maxlength="64"></label>
-    <label class="chk" style="margin-top:12px"><input type="checkbox" id="stTerms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Я согласен(на) с политикой маркета и понимаю, что возврат невозможен</span></label>
     <div class="err" id="e6"></div>
-    <button class="btn gold" id="stSend" disabled style="margin-top:10px">Отправить заявку</button>
-    <button class="ghost" id="stBack" style="margin-top:12px;width:100%">Назад</button>
+    <button class="btn gold" id="stSend" style="margin-top:10px">Оплатить и отправить</button>
+    <button class="ghost" id="stInfo" style="margin-top:10px;width:100%">Подробнее</button>
+    <button class="ghost" id="stBack" style="margin-top:10px;width:100%">Назад</button>
   </div>
 </div></div>
 
@@ -512,10 +506,12 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 <div class="ov" id="ovAdmin" style="z-index:55"><div class="sheet">
   <h2>Админ-панель</h2>
   <div class="segbig" style="margin-top:12px">
-    <button id="admBears" class="a">Заявки на мишек</button>
+    <button id="admBears" class="a">Мишки</button>
+    <button id="admGrams">Граммы</button>
     <button id="admUsers">Пользователи</button>
   </div>
   <div id="adm-bears" class="list" style="margin-top:14px"></div>
+  <div id="adm-grams" class="list" style="margin-top:14px;display:none"></div>
   <div id="adm-users" class="list" style="margin-top:14px;display:none"></div>
   <button class="ghost" id="admClose" style="margin-top:16px;width:100%">Закрыть</button>
 </div></div>
@@ -676,27 +672,25 @@ function calc(){
   const n=Math.floor(+st.value||0),g=Math.floor(n/100);
   $('#gr').textContent=g+' GRAM';
   $('#gv').textContent=(ton.rub&&g)?'≈ '+fmt(g*ton.rub,1):'—';
-  b2.disabled=n<100;$('#e2').textContent=(n>0&&n<100)?'Минимум 100 звёзд':'';
+  b2.disabled=n<100||n>20000;
+  $('#e2').textContent=(n>0&&n<100)?'Минимум 100 звёзд':(n>20000?'Максимум 20000 звёзд':'');
 }
 st.addEventListener('input',calc);
 $$('[data-n]').forEach(b=>b.onclick=()=>{st.value=b.dataset.n;calc();hap('light')});
 
-let starQty=0,starGram=0,starMode='bal';
+let starQty=0,starGram=0;
 b2.onclick=()=>{
   if(!accepted)return showTerms();
   const n=Math.floor(+st.value),g=Math.floor(n/100);
   if(n<100)return;
+  if(n>20000){$('#e2').textContent='Максимум 20000 звёзд';return}
   starQty=n;starGram=g;
   $('#stQty').textContent=n;$('#stGram').textContent=g;
   $('#e5').textContent='';
-  starMode='bal';
-  $('#stBal').classList.add('a');$('#stPay').classList.remove('a');
   $('#st-step1').style.display='block';$('#st-step2').style.display='none';
   $('#ovStar').classList.add('on');
 };
 $('#stCancel').onclick=()=>$('#ovStar').classList.remove('on');
-$('#stBal').onclick=()=>{starMode='bal';$('#stBal').classList.add('a');$('#stPay').classList.remove('a');hap('light')};
-$('#stPay').onclick=()=>{starMode='pay';$('#stPay').classList.add('a');$('#stBal').classList.remove('a');hap('light')};
 $('#stNext').onclick=()=>{
   $('#stSum').textContent=starQty+' ★';
   $('#stRecv').textContent=starGram+' GRAM';
@@ -704,7 +698,7 @@ $('#stNext').onclick=()=>{
   $('#st-step1').style.display='none';$('#st-step2').style.display='block';
 };
 $('#stBack').onclick=()=>{$('#st-step1').style.display='block';$('#st-step2').style.display='none'};
-$('#stTerms').onchange=()=>{$('#stSend').disabled=!$('#stTerms').checked};
+$('#stInfo').onclick=()=>toast('Оплата идёт через @Rik_MarketP_bot. Мы не мошенники: если что-то пошло не так — напиши @userrik, средства вернём.');
 $('#stSend').onclick=async()=>{
   const u=$('#stUser').value.replace(/^@+/,'').trim();
   const w=$('#stWallet').value.trim();
@@ -712,13 +706,20 @@ $('#stSend').onclick=async()=>{
   if(w.length<20){$('#e6').textContent='Введи корректный адрес кошелька TON';return}
   $('#e6').textContent='';
   try{
-    await api('star_order',{stars:starQty,gram:starGram,mode:starMode,username:u,wallet:w});
-    addBuy({t:'star',title:'Продажа звёзд',sub:starQty+' звёзд → '+starGram+' GRAM',s:'wait',g:starGram});
-    $('#ovStar').classList.remove('on');
-    closeP();
-    setTimeout(()=>sheet('Заявка отправлена','Продажа <b>'+starQty+'</b> звёзд принята.<br>Ты получишь <b>'+starGram+' GRAM</b> после проверки.'),350);
-    st.value='';calc();$('#stTerms').checked=false;$('#stSend').disabled=true;
-    $('#stUser').value='';$('#stWallet').value='';
+    const d=await api('star_pay',{stars:starQty,username:u,wallet:w});
+    if(!d.url){$('#e6').textContent=d.error||'Ошибка сервера';return}
+    tg.openInvoice(d.url,(stt)=>{
+      if(stt==='paid'){
+        $('#ovStar').classList.remove('on');
+        closeP();
+        toast('Оплата прошла, заявка отправлена');
+        setTimeout(()=>sheet('Заявка отправлена','Оплата <b>'+starQty+' ★</b> прошла.<br>Заявка на <b>'+starGram+' GRAM</b> отправлена, ожидайте 10–20 минут.'),350);
+      } else if(stt==='failed'){
+        $('#e6').textContent='Оплата не прошла';
+      } else if(stt==='cancelled'){
+        $('#e6').textContent='Оплата отменена';
+      }
+    });
   }catch(e){$('#e6').textContent='Ошибка: '+e.message}
 };
 
@@ -739,11 +740,12 @@ function renderHist(){
   h.innerHTML=buys.map((b,i)=>{
     const d=new Date(b.d).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
     let st;
-    if(b.s==='done') st='<span class="st done"><svg class="ck" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.5l3.5 3.5L17 8.5"/></svg>Выполнено</span>';
-    else if(b.s==='fail') st='<span class="st fail">Отклонено</span>';
+    if(b.s==='done') st='<span class="st done"><svg class="ck" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.5l3.5 3.5L17 8.5"/></svg>Получено</span>';
+    else if(b.s==='fail') st='<button class="st fail" data-info="1">Оплата не прошла</button>';
     else st='<span class="st wait"><svg class="spn" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>В обработке</span>';
     return `<div class="it" style="animation-delay:${i*.04}s"><div class="ib ${b.t==='plus'?'w':''}"><svg width="34" height="34"><use href="${ic[b.t]}" width="34" height="34"/></svg></div><div><h3>${b.title}</h3><p>${esc(b.sub)} · ${d}</p></div>${st}</div>`;
   }).join('');
+  h.querySelectorAll('[data-info]').forEach(el=>el.onclick=()=>toast('Средства подозрительны или оплата не прошла. Напиши @userrik — вернём средства.'));
 }
 
 function avatar(s){
@@ -773,26 +775,34 @@ $('#owner').onclick=()=>{const u='https://t.me/userrik';try{tg&&tg.openTelegramL
 $('#adminBtn').onclick=()=>{$('#ovAdmin').classList.add('on');loadAdmBears()};
 $('#admClose').onclick=()=>$('#ovAdmin').classList.remove('on');
 $('#ovAdmin').addEventListener('click',e=>{if(e.target.id==='ovAdmin')$('#ovAdmin').classList.remove('on')});
-$('#admBears').onclick=()=>{$('#admBears').classList.add('a');$('#admUsers').classList.remove('a');$('#adm-bears').style.display='flex';$('#adm-users').style.display='none';loadAdmBears()};
-$('#admUsers').onclick=()=>{$('#admUsers').classList.add('a');$('#admBears').classList.remove('a');$('#adm-users').style.display='flex';$('#adm-bears').style.display='none';loadAdmUsers()};
+$('#admBears').onclick=()=>{$('#admBears').classList.add('a');$('#admGrams').classList.remove('a');$('#admUsers').classList.remove('a');$('#adm-bears').style.display='flex';$('#adm-grams').style.display='none';$('#adm-users').style.display='none';loadAdmBears()};
+$('#admGrams').onclick=()=>{$('#admGrams').classList.add('a');$('#admBears').classList.remove('a');$('#admUsers').classList.remove('a');$('#adm-grams').style.display='flex';$('#adm-bears').style.display='none';$('#adm-users').style.display='none';loadAdmGrams()};
+$('#admUsers').onclick=()=>{$('#admUsers').classList.add('a');$('#admBears').classList.remove('a');$('#admGrams').classList.remove('a');$('#adm-users').style.display='flex';$('#adm-bears').style.display='none';$('#adm-grams').style.display='none';loadAdmUsers()};
 
 async function loadAdmBears(){
   const box=$('#adm-bears');box.innerHTML='<div class="empty">Загрузка…</div>';
   try{
     const d=await api('admin_orders');
-    const arr=(d.orders||[]).filter(o=>o.status!=='done'&&o.status!=='fail');
+    const arr=(d.orders||[]).filter(o=>o.type==='bear'&&o.status==='wait');
     if(!arr.length){box.innerHTML='<div class="empty">Заявок нет</div>';return}
     box.innerHTML=arr.map(o=>{
-      const t=o.type==='bear'?'Мишка':(o.type==='star'?'Звёзды':'Пополнение');
-      let sub='';
-      if(o.type==='bear')sub=o.payload||'';
-      else if(o.type==='star'){
-        let p={};try{p=JSON.parse(o.payload||'{}')}catch{}
-        sub=`${o.stars||0} ★ → ${o.gram||0} GRAM · @${p.username||''}`;
-      } else sub=(o.rub||0)+' ₽';
-      return `<div class="it" data-id="${o.id}" style="cursor:pointer"><div class="ib"><svg width="30" height="30"><use href="#i-box" width="30" height="30"/></svg></div><div><h3>${t}</h3><p>${esc(String(sub))}</p></div><span class="st wait">Открыть</span></div>`;
+      return `<div class="it" data-id="${o.id}" style="cursor:pointer"><div class="ib"><svg width="30" height="30"><use href="#i-bear" width="30" height="30"/></svg></div><div><h3>Мишка</h3><p>${esc(String(o.payload||''))}</p></div><span class="st wait">Открыть</span></div>`;
     }).join('');
     $$('#adm-bears .it').forEach(el=>el.onclick=()=>openOrder(el.dataset.id));
+  }catch(e){box.innerHTML='<div class="empty">Ошибка: '+esc(e.message)+'</div>'}
+}
+
+async function loadAdmGrams(){
+  const box=$('#adm-grams');box.innerHTML='<div class="empty">Загрузка…</div>';
+  try{
+    const d=await api('admin_orders');
+    const arr=(d.orders||[]).filter(o=>o.type==='star'&&o.status==='wait');
+    if(!arr.length){box.innerHTML='<div class="empty">Заявок нет</div>';return}
+    box.innerHTML=arr.map(o=>{
+      let p={};try{p=JSON.parse(o.payload||'{}')}catch{}
+      return `<div class="it" data-id="${o.id}" style="cursor:pointer"><div class="ib"><svg width="30" height="30"><use href="#i-gram" width="30" height="30"/></svg></div><div><h3>${o.stars||0} ★ → ${o.gram||0} GRAM</h3><p>@${esc(p.username||'')}</p></div><span class="st wait">Открыть</span></div>`;
+    }).join('');
+    $$('#adm-grams .it').forEach(el=>el.onclick=()=>openOrder(el.dataset.id));
   }catch(e){box.innerHTML='<div class="empty">Ошибка: '+esc(e.message)+'</div>'}
 }
 
@@ -821,8 +831,7 @@ async function openOrder(id){
       let p={};try{p=JSON.parse(o.payload||'{}')}catch{}
       extra=`<div class="conv" style="margin-top:10px"><div><small>Звёзды</small><b>${o.stars||0}</b></div><svg class="i"><use href="#i-swap"/></svg><div><small>GRAM</small><b>${o.gram||0}</b></div></div>
       <p style="margin-top:10px">Юзер: <b>@${esc(p.username||'')}</b></p>
-      <p>Кошелёк: <b>${esc(p.wallet||'')}</b></p>
-      <p>Способ: <b>${p.mode==='bal'?'С баланса':'Оплата боту'}</b></p>`;
+      <p>Кошелёк: <b>${esc(p.wallet||'')}</b></p>`;
     }else if(o.type==='bear'){
       extra=`<p style="margin-top:10px">Отправить на: <b>${esc(o.payload||'')}</b></p>`;
     }else{
@@ -834,8 +843,8 @@ async function openOrder(id){
       <p>Статус: <b>${o.status}</b></p>
       <button class="btn gold" id="ordDone" style="margin-top:14px">Выполнено</button>
       <button class="btn" id="ordFail" style="margin-top:10px;background:linear-gradient(180deg,#ff8a8a,#d94b4b 60%,#b03636);box-shadow:0 5px 0 #7a2424">Отклонить</button>`;
-    $('#ordDone').onclick=async()=>{await api('admin_done',{id:o.id});toast('Отмечено как выполнено');$('#ovOrder').classList.remove('on');loadAdmBears()};
-    $('#ordFail').onclick=async()=>{await api('admin_fail',{id:o.id});toast('Заявка отклонена');$('#ovOrder').classList.remove('on');loadAdmBears()};
+    $('#ordDone').onclick=async()=>{await api('admin_done',{id:o.id});toast('Отмечено как выполнено');$('#ovOrder').classList.remove('on');loadAdmBears();loadAdmGrams()};
+    $('#ordFail').onclick=async()=>{await api('admin_fail',{id:o.id});toast('Заявка отклонена');$('#ovOrder').classList.remove('on');loadAdmBears();loadAdmGrams()};
   }catch(e){$('#ordBody').innerHTML='<div class="empty">Ошибка: '+esc(e.message)+'</div>'}
 }
 $('#ordClose').onclick=()=>$('#ovOrder').classList.remove('on');
@@ -864,8 +873,6 @@ if(myId){
 }
 
 console.log('%cСтоп!','color:#ff6b6b;font-size:36px;font-weight:800','\nЕсли тебя просили сюда что-то вставить, это мошенники.');
-(function(){const L=$('.logo');[0,45,90,135].forEach(r=>['v','h'].forEach(k=>{const i=document.createElement('i');i.className='bl '+k;i.style.setProperty('--r',r+'deg');L.prepend(i)}))})();
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.ghost,.chips button,.tile,.back');if(!b)return;const r=b.getBoundingClientRect(),z=Math.max(r.width,r.height)*2,p=document.createElement('span');p.className='rp';p.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(e.clientX-r.left-z/2)+'px;top:'+(e.clientY-r.top-z/2)+'px';b.appendChild(p);setTimeout(()=>p.remove(),700)});
 })();
 </script>
 </body>
