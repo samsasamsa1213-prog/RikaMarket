@@ -429,9 +429,8 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
     <h2>Пополнить баланс</h2><p>Выбери способ пополнения</p>
 
     <button class="meth" id="mStars">
-      <span class="soon">Скоро будет</span>
       <div class="mi"><svg width="40" height="40"><use href="#i-star" width="40" height="40"/></svg></div>
-      <div class="mt"><b>Telegram Stars</b><small>Скоро будет</small></div>
+      <div class="mt"><b>Telegram Stars</b><small>1 звезда = 0,90 ₽</small></div>
       <svg class="ch" width="22" height="22"><use href="#i-next" width="22" height="22"/></svg>
     </button>
 
@@ -625,7 +624,7 @@ const money=v=>v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFraction
 function tcalc(){const n=Math.floor(+$('#ta').value||0);$('#tr').textContent=money(n*STAR_RUB)+' ₽'}
 function mStep(n){$('#m-list').style.display=n===0?'block':'none';$('#m-stars').style.display=n===1?'block':'none';$('#m-crypto').style.display=n===2?'block':'none'}
 $('#ta').addEventListener('input',()=>{$('#e3').textContent='';tcalc()});
-$('#mStars').onclick=()=>{toast('Оплата Stars скоро будет доступна');hap('light')};
+$('#mStars').onclick=()=>{mStep(1);hap('light')};
 $('#tbk').onclick=()=>mStep(0);
 $('#mSbp').onclick=()=>{toast('Оплата через СБП скоро появится');hap('light')};
 
@@ -641,6 +640,30 @@ $('#cb').onclick = async () => {
     tg.openTelegramLink(d.url);
   } catch (e) {
     $('#e4').textContent = 'Нет связи с сервером';
+  }
+};
+
+$('#tb').onclick = async () => {
+  const stars = Math.floor(+$('#ta').value || 0);
+  if (stars < 1) { $('#e3').textContent = 'Минимум 1 звезда'; return; }
+  $('#e3').textContent = '';
+  try {
+    const d = await api('topup', { stars });
+    if (!d.url) { $('#e3').textContent = d.error || 'Ошибка сервера'; return; }
+    tg.openInvoice(d.url, (st) => {
+      if (st === 'paid') {
+        $('#ov2').classList.remove('on');
+        toast('Оплата прошла, баланс обновляется');
+        setTimeout(refreshBalance, 2000);
+        setTimeout(refreshBalance, 6000);
+      } else if (st === 'failed') {
+        $('#e3').textContent = 'Оплата не прошла';
+      } else if (st === 'cancelled') {
+        $('#e3').textContent = 'Оплата отменена';
+      }
+    });
+  } catch (e) {
+    $('#e3').textContent = 'Нет связи с сервером';
   }
 };
 
@@ -698,7 +721,7 @@ $('#stNext').onclick=()=>{
   $('#st-step1').style.display='none';$('#st-step2').style.display='block';
 };
 $('#stBack').onclick=()=>{$('#st-step1').style.display='block';$('#st-step2').style.display='none'};
-$('#stInfo').onclick=()=>toast('Оплата идёт через @Rik_MarketP_bot. Мы не мошенники: если что-то пошло не так — напиши @userrik, средства вернём.');
+$('#stInfo').onclick=()=>toast('Оплата идёт через @Rik_Market_bot. Мы не мошенники: если что-то пошло не так — напиши @userrik, средства вернём.');
 $('#stSend').onclick=async()=>{
   const u=$('#stUser').value.replace(/^@+/,'').trim();
   const w=$('#stWallet').value.trim();
