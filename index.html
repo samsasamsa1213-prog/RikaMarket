@@ -525,7 +525,7 @@ $('#cb').onclick = async () => {
     });
     const d = await r.json();
     if (!d.url) { $('#e4').textContent = d.error || 'Ошибка сервера'; return; }
-    tg.openLink(d.url);
+ tg.openTelegramLink(d.url);
   } catch (e) {
     $('#e4').textContent = 'Нет связи с сервером';
   }
