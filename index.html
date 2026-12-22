@@ -533,35 +533,32 @@ $('#cb').onclick = async () => {
 
 /* Telegram Stars */
 $('#tb').onclick = async () => {
+  toast('Кнопка Stars нажата');
   const stars = Math.floor(+$('#ta').value || 0);
-  const say = (m) => { $('#e3').textContent = m; toast(m); };
-  if (stars < 1) { say('Минимум 1 звезда'); return; }
-  if (!tg || !tg.initData) { say('Открой маркет через бота в Telegram'); return; }
-  say('Шаг 1: отправляю запрос…');
-  let d;
+  if (stars < 1) { toast('Минимум 1 звезда'); return; }
+  toast('Отправляю запрос...');
   try {
     const r = await fetch(CONFIG.SERVER, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'topup', stars, initData: tg.initData })
     });
-    d = await r.json();
-  } catch (e) { say('Нет связи: ' + (e && e.message ? e.message : e)); return; }
-  if (!d.url) { say('Ответ сервера: ' + (d.error || JSON.stringify(d))); return; }
-  say('Шаг 2: счёт создан, открываю оплату…');
-  const done = (st) => {
-    if (st === 'paid') {
-      $('#ov2').classList.remove('on');
-      toast('Оплата прошла, баланс обновляется');
-      setTimeout(refreshBalance, 2000);
-      setTimeout(refreshBalance, 6000);
-    } else if (st === 'failed') say('Оплата не прошла');
-    else if (st === 'cancelled') say('Оплата отменена');
-  };
-  try { tg.openInvoice(d.url, done); }
-  catch (e) {
-    say('openInvoice не сработал: ' + (e && e.message ? e.message : e));
-    try { tg.openTelegramLink(d.url); } catch (e2) { say('Не открылось: ' + (e2 && e2.message ? e2.message : e2)); }
+    const text = await r.text();
+    toast('Статус: ' + r.status + ' | ' + text.slice(0, 120));
+    let d;
+    try { d = JSON.parse(text); } catch { return; }
+    if (!d.url) { toast('Нет url: ' + (d.error || '?')); return; }
+    tg.openInvoice(d.url, (st) => {
+      if (st === 'paid') {
+        toast('Оплачено! Обновляю баланс');
+        $('#ov2').classList.remove('on');
+        setTimeout(refreshBalance, 2000);
+      } else {
+        toast('Статус оплаты: ' + st);
+      }
+    });
+  } catch (e) {
+    toast('Ошибка: ' + e.message);
   }
 };
 
