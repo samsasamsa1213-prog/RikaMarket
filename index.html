@@ -35,16 +35,15 @@ button{cursor:pointer}
 #splash.out{opacity:0;visibility:hidden}
 #splash:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 36% at 50% 38%,rgba(80,120,255,.3),transparent 70%)}
 .stage{perspective:1000px;width:210px;height:210px;position:relative;margin-bottom:38px;transform-style:preserve-3d}
-.stage:after{content:"";position:absolute;left:6%;right:6%;bottom:-22px;height:20px;background:radial-gradient(ellipse,rgba(120,160,255,.6),transparent 70%);filter:blur(12px);animation:sh 3.2s ease-in-out infinite}
+.stage:after{content:"";position:absolute;left:6%;right:6%;bottom:-22px;height:20px;background:radial-gradient(ellipse,rgba(255,199,102,.55),transparent 70%);filter:blur(12px);animation:sh 3.2s ease-in-out infinite}
 @keyframes sh{50%{transform:scaleX(.7);opacity:.45}}
-.logo{position:absolute;inset:0;transform-style:preserve-3d;animation:lg 7s linear infinite}
-@keyframes lg{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
-.core{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;transform-style:preserve-3d;
- background:radial-gradient(circle at 35% 30%,#fff8e0,#ffc766 45%,#a8650f);
- box-shadow:0 0 48px rgba(255,199,102,.85),0 0 90px rgba(255,199,102,.35);
+.logo{position:absolute;inset:0;transform-style:preserve-3d;animation:lg 6s linear infinite}
+@keyframes lg{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(360deg)}}
+.core{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;display:grid;place-items:center;
+ filter:drop-shadow(0 0 34px rgba(255,199,102,.75)) drop-shadow(0 0 70px rgba(255,199,102,.35));
  animation:cr 2.4s ease-in-out infinite}
-.core svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 16px rgba(255,199,102,.6))}
-@keyframes cr{50%{transform:scale(1.15)}}
+.core svg{width:100%;height:100%;display:block}
+@keyframes cr{50%{transform:scale(1.1)}}
 .wel{text-align:center;font-size:25px;font-weight:700;line-height:1.2;padding:0 26px;letter-spacing:-.4px}
 .wel span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);animation:wi .55s cubic-bezier(.2,.8,.2,1) forwards}
 .wel .m{display:block;font-size:42px;font-weight:900;margin-top:4px;background:linear-gradient(180deg,#fff,#9db4ff 60%,#5b7dff);-webkit-background-clip:text;background-clip:text;color:transparent;animation-delay:.45s}
@@ -214,7 +213,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 #adminBox{background:linear-gradient(160deg,rgba(255,199,102,.08),rgba(0,0,0,.2));border-color:rgba(255,199,102,.25)}
 #adminBox .btn.gold{height:48px;font-size:15px;width:auto;padding:0 22px}
 #adminBox p{font-size:13px;opacity:.8}
-.plane{animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{transform:translate(3px,-3px)}}
+ .plane{animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{transform:translate(3px,-3px)}}
 .tm{text-align:left}.tm h2,.tm>p{text-align:center}
 .rules{margin:16px 0 8px;max-height:30vh;overflow:auto;padding:14px 16px;border-radius:16px;background:#04050a;border:1px solid var(--line);font-size:14px;line-height:1.5;color:#a8b3cc}
 .rules li{margin:0 0 9px 18px}.rules b{color:#fff}
@@ -479,7 +478,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   <div id="st-step1">
     <h2>Продажа звёзд</h2>
     <p>Ты продаёшь <b id="stQty">0</b> звёзд и получаешь <b id="stGram">0</b> GRAM</p>
-    <p style="margin-top:10px;font-size:13px;color:var(--mut)">Оплата проходит через бота <b>@Rik_MarketP_bot</b>. Заявка появится после подтверждения оплаты.</p>
+    <p style="margin-top:10px;font-size:13px;color:var(--mut)">Оплата проходит через бота <b>@Rik_Market_bot</b>. Заявка появится после подтверждения оплаты.</p>
     <div class="err" id="e5"></div>
     <button class="btn gold" id="stNext" style="margin-top:14px">Оплатить боту</button>
     <button class="ghost" id="stCancel" style="margin-top:12px;width:100%">Отмена</button>
@@ -526,7 +525,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   <div id="usrBody"></div>
   <button class="ghost" id="usrClose" style="margin-top:14px;width:100%">Закрыть</button>
 </div></div>
-
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
