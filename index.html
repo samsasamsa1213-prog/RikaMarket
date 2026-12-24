@@ -545,19 +545,19 @@ const CONFIG=Object.freeze({
 });
 const API_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impja296aXd5Z2ZzbGZzcnFucXZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MzE4MDUsImV4cCI6MjEwOTIwNzgwNX0.W077xg5-PdWOuego3IwocGyv058OYke8alJ065CYihY';
 
+const busyA=new Set();
+const ERR={'auth':'Открой маркет через бота в Telegram','bad wallet':'Неверный адрес кошелька TON','bad username':'Неверный юзернейм','db':'Ошибка базы, попробуй позже','server':'Ошибка сервера, попробуй позже','forbidden':'Нет доступа'};
 async function api(action,payload){
-  const r=await fetch(CONFIG.SERVER,{
-    method:'POST',
-    headers:{'Content-Type':'application/json','apikey':API_KEY},
-    body:JSON.stringify(Object.assign({action,initData:(tg&&tg.initData)||''},payload||{}))
-  });
-  const t=await r.text();
-  let d;try{d=JSON.parse(t)}catch{throw new Error('bad json')}
-  if(!r.ok) throw new Error(d.error||('HTTP '+r.status));
-  return d;
+  const lock=['topup','topup_crypto','star_pay','bear'].includes(action);
+  if(lock){if(busyA.has(action))throw new Error('Подожди секунду…');busyA.add(action)}
+  try{
+    const r=await fetch(CONFIG.SERVER,{method:'POST',headers:{'Content-Type':'application/json','apikey':API_KEY},body:JSON.stringify(Object.assign({action,initData:(tg&&tg.initData)||''},payload||{}))});
+    const t=await r.text();
+    let d;try{d=JSON.parse(t)}catch{throw new Error('bad json')}
+    if(!r.ok)throw new Error(ERR[d.error]||d.error||('HTTP '+r.status));
+    return d;
+  }finally{if(lock)busyA.delete(action)}
 }
-
-const SYM={RUB:'₽',USD:'$',EUR:'€'};
 let cur='RUB',rates={RUB:1,USD:1/80,EUR:1/93},ton={rub:null,usd:null},starUsd=0.013;
 let buys=LS.get('rm3_buys',[]),seed=LS.get('rm2_av',Math.floor(Math.random()*1e6)+1);
 let balRub=0,accepted=LS.get('rm4_terms',0)===1;
