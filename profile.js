@@ -60,7 +60,7 @@ wal.innerHTML=`
     <div class="c3-b"><div class="c3-st"></div><div class="c3-sg">000</div><div class="c3-bt">Rik Market · 0000 0000 0000 0000<br>Поддержка: @userrik</div></div>
   </div></div></div>
   <p class="c3-hint">Крути карту пальцем, тапни, чтобы перевернуть</p>
-  <div class="wal-note">Звёзды: <b>1 ★ = 0,90 ₽</b>, от 1 звезды. Crypto Bot: от 50 ₽. Зачисление приходит автоматически после оплаты.</div>
+  <div class="wal-note">Звёзды: <b>1 ★ = 1 ₽</b>, от 1 звезды. Crypto Bot: от 50 ₽. Зачисление приходит автоматически после оплаты.</div>
   <button class="btn" id="walPay">Пополнить баланс</button>
 </div>`;
 document.body.appendChild(wal);
