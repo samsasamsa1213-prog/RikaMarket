@@ -705,7 +705,6 @@ $('#b1').onclick=async()=>{
 };
 
 const st=$('#st'),b2=$('#b2');
-function calc(){
 const gramOf=n=>ton.rub?Math.floor(n/ton.rub*100)/100:0;
 function calc(){
   const n=Math.floor(+st.value||0),g=gramOf(n);
@@ -720,7 +719,7 @@ $$('[data-n]').forEach(b=>b.onclick=()=>{st.value=b.dataset.n;calc();hap('light'
 let starQty=0,starGram=0;
 b2.onclick=()=>{
   if(!accepted)return showTerms();
- const n=Math.floor(+st.value),g=gramOf(n);
+  const n=Math.floor(+st.value),g=gramOf(n);
   if(n<100)return;
   if(n>20000){$('#e2').textContent='Максимум 20000 звёзд';return}
   starQty=n;starGram=g;
@@ -732,7 +731,7 @@ b2.onclick=()=>{
 $('#stCancel').onclick=()=>$('#ovStar').classList.remove('on');
 $('#stNext').onclick=()=>{
   $('#stSum').textContent=starQty+' ★';
- $('#stRecv').textContent=starGram.toFixed(2)+' GRAM';
+  $('#stRecv').textContent=starGram.toFixed(2)+' GRAM';
   $('#e6').textContent='';
   $('#st-step1').style.display='none';$('#st-step2').style.display='block';
 };
@@ -747,12 +746,13 @@ $('#stSend').onclick=async()=>{
   try{
     const d=await api('star_pay',{stars:starQty,username:u,wallet:w});
     if(!d.url){$('#e6').textContent=d.error||'Ошибка сервера';return}
+    const gg=(d.gram!=null?Number(d.gram):starGram).toFixed(2);
     tg.openInvoice(d.url,(stt)=>{
       if(stt==='paid'){
         $('#ovStar').classList.remove('on');
         closeP();
         toast('Оплата прошла, заявка отправлена');
-        setTimeout(()=>sheet('Заявка отправлена','Оплата <b>'+starQty+' ★</b> прошла.<br>Заявка на <b>'+(d.gram!=null?Number(d.gram):starGram).toFixed(2)+' GRAM</b> отправлена, ожидайте 10–20 минут.'),350);
+        setTimeout(()=>sheet('Заявка отправлена','Оплата <b>'+starQty+' ★</b> прошла.<br>Заявка на <b>'+gg+' GRAM</b> отправлена, ожидайте 10–20 минут.'),350);
       } else if(stt==='failed'){
         $('#e6').textContent='Оплата не прошла';
       } else if(stt==='cancelled'){
