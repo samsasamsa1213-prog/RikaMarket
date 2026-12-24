@@ -231,6 +231,8 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 .meth.off .mi,.meth.off .mt{opacity:.55;filter:saturate(.6)}
 .soon{position:absolute;right:0;top:0;padding:5px 12px;font-size:11px;font-weight:800;letter-spacing:.3px;border-radius:0 20px 0 14px;background:linear-gradient(180deg,#ffd98a,#e8962a);color:#2a1700}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+ .tile .pr{font-size:12px}
+.tile .pr b{font-size:14px;letter-spacing:0;font-weight:700}
 </style>
  <link rel="stylesheet" href="theme.css?v=1">
  <link rel="stylesheet" href="profile.css?v=1">
@@ -293,7 +295,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
         <button class="tile" data-p="star" style="--tc:rgba(255,199,102,.2)">
           <svg class="ic"><use href="#i-star"/></svg>
           <h3>Продать звёзды</h3><small class="sb">Обмен на GRAM</small>
-          <div class="pr"><span>курс</span><b>100 ★ = 1</b></div><div class="ln"></div>
+          <div class="pr"><span>курс</span><b>1 ★ = 1 ₽</b></div><div class="ln"></div>
         </button>
       </div>
     </section>
@@ -374,7 +376,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 
     <div id="p-star" style="display:none">
       <div class="hero"><div><svg style="width:100%;height:100%"><use href="#i-star"/></svg></div></div>
-      <p class="pt">Продай Telegram Stars и получи <b>GRAM</b>.<br>Курс: <b>100 звёзд = 1 GRAM</b>, минимум 100, максимум 20000.</p>
+      <p class="pt">Продай Telegram Stars и получи <b>GRAM</b>.<br>Курс:Курс: <b>1 звезда = 1 ₽</b> по цене GRAM, минимум 100, максимум 20000.</p>
       <div class="panel">
         <label class="field"><span><svg class="i" style="width:24px;height:24px"><use href="#i-star"/></svg></span><input id="st" type="number" inputmode="numeric" placeholder="Сколько звёзд продать" min="0"></label>
         <div class="chips"><button data-n="100">100</button><button data-n="500">500</button><button data-n="1000">1000</button><button data-n="5000">5000</button></div>
@@ -383,7 +385,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
           <svg class="i"><use href="#i-swap"/></svg>
           <div><small>По курсу TON</small><b id="gv">—</b></div>
         </div>
-        <div class="rates"><span>100 звёзд = 1 GRAM</span><span id="r2">1 TON = …</span><span id="r3">1 звезда ≈ …</span></div>
+        <div class="rates"><span>1 звезда = 1 ₽</span><span id="r2">1 TON = …</span><span id="r3">1 звезда ≈ …</span></div>
         <div class="err" id="e2"></div>
         <button class="btn gold" id="b2" disabled>Продать звёзды</button>
       </div>
@@ -397,7 +399,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
     <li><b>Товары.</b> Маркет продаёт цифровые товары: подарок «Мишка от Рика» и обмен Telegram Stars на GRAM.</li>
     <li><b>Заявки.</b> Обрабатываются вручную, обычно в течение 24 часов. Статус виден во вкладке «Покупки».</li>
     <li><b>Юзернейм.</b> Проверяй его перед отправкой: ошибочный юзернейм мы исправить не можем.</li>
-    <li><b>Курс.</b> 100 звёзд = 1 GRAM. Курс TON меняется, итоговая сумма фиксируется в момент заявки.</li>
+    <li><b>Курс.</b> 1 звезда = 1 ₽, сумма в GRAM считается по цене GRAM и фиксируется в момент заявки.</li>
     <li><b>Возврат.</b> Возврат возможен по запросу через владельца @userrik.</li>
     <li><b>Запрещено.</b> Обман, взлом и попытки менять баланс. Нарушителей блокируем.</li>
     <li><b>Связь.</b> Вопросы пиши владельцу @userrik.</li>
@@ -422,7 +424,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 
     <button class="meth" id="mStars">
       <div class="mi"><svg width="40" height="40"><use href="#i-star" width="40" height="40"/></svg></div>
-      <div class="mt"><b>Telegram Stars</b><small>1 звезда = 0,90 ₽</small></div>
+      <div class="mt"><b>Telegram Stars</b><small>1 звезда = 1₽</small></div>
       <svg class="ch" width="22" height="22"><use href="#i-next" width="22" height="22"/></svg>
     </button>
 
@@ -448,10 +450,10 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
   </div>
 
   <div id="m-stars" style="display:none">
-    <h2>Пополнить баланс</h2><p>1 звезда = 0,90 ₽</p>
+    <h2>Пополнить баланс</h2><p>1 звезда = 1 ₽</p>
     <label class="field" style="margin-top:18px"><span><svg class="i" style="width:24px;height:24px"><use href="#i-star"/></svg></span><input id="ta" type="number" inputmode="numeric" placeholder="Количество звёзд" min="1"></label>
     <div class="chips" style="justify-content:center"><button data-a="1">1</button><button data-a="10">10</button><button data-a="100">100</button><button data-a="500">500</button></div>
-    <div class="conv"><div><small>Зачислится</small><b id="tr">0,00 ₽</b></div><svg class="i"><use href="#i-swap"/></svg><div><small>Курс</small><b>0,90 ₽</b></div></div>
+    <div class="conv"><div><small>Зачислится</small><b id="tr">0,00 ₽</b></div><svg class="i"><use href="#i-swap"/></svg><div><small>Курс</small><b>1₽</b></div></div>
     <div class="err" id="e3"></div>
  <button class="btn" id="tbtn" style="margin-top:6px">Перейти</button>
     <button class="ghost" id="tbk" style="margin-top:12px;width:100%">Назад</button>
@@ -483,7 +485,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background-imag
 <div class="ov" id="ovStar" style="z-index:45"><div class="sheet">
   <div id="st-step1">
     <h2>Продажа звёзд</h2>
-    <p>Ты продаёшь <b id="stQty">0</b> звёзд и получаешь <b id="stGram">0</b> GRAM</p>
+    <p>Ты продаёшь <b id="stQty">0</b> звёзд и получаешь около <b id="stGram">0</b> GRAM</p>
     <p style="margin-top:10px;font-size:13px;color:var(--mut)">Оплата проходит через бота <b>@Rik_Market_bot</b>. Заявка появится после подтверждения оплаты.</p>
     <div class="err" id="e5"></div>
     <button class="btn gold" id="stNext" style="margin-top:14px">Оплатить боту</button>
@@ -621,7 +623,7 @@ $('#top').onclick=()=>{if(!accepted)return showTerms();$('#ta').value='';$('#e3'
 $('#tc').onclick=()=>$('#ov2').classList.remove('on');
 $('#ov2').addEventListener('click',e=>{if(e.target.id==='ov2')$('#ov2').classList.remove('on')});
 $$('[data-a]').forEach(b=>b.onclick=()=>{$('#ta').value=b.dataset.a;tcalc();hap('light')});
-const STAR_RUB=0.9;
+const STAR_RUB=1;
 const money=v=>v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
 function tcalc(){const n=Math.floor(+$('#ta').value||0);$('#tr').textContent=money(n*STAR_RUB)+' ₽'}
 function mStep(n){$('#m-list').style.display=n===0?'block':'none';$('#m-stars').style.display=n===1?'block':'none';$('#m-crypto').style.display=n===2?'block':'none'}
@@ -704,10 +706,12 @@ $('#b1').onclick=async()=>{
 
 const st=$('#st'),b2=$('#b2');
 function calc(){
-  const n=Math.floor(+st.value||0),g=Math.floor(n/100);
-  $('#gr').textContent=g+' GRAM';
-  $('#gv').textContent=(ton.rub&&g)?'≈ '+fmt(g*ton.rub,1):'—';
-  b2.disabled=n<100||n>20000;
+const gramOf=n=>ton.rub?Math.floor(n/ton.rub*100)/100:0;
+function calc(){
+  const n=Math.floor(+st.value||0),g=gramOf(n);
+  $('#gr').textContent=(g?g.toFixed(2):'0')+' GRAM';
+  $('#gv').textContent=n>0?'≈ '+fmt(n,1):'—';
+  b2.disabled=n<100||n>20000||!ton.rub;
   $('#e2').textContent=(n>0&&n<100)?'Минимум 100 звёзд':(n>20000?'Максимум 20000 звёзд':'');
 }
 st.addEventListener('input',calc);
@@ -716,11 +720,11 @@ $$('[data-n]').forEach(b=>b.onclick=()=>{st.value=b.dataset.n;calc();hap('light'
 let starQty=0,starGram=0;
 b2.onclick=()=>{
   if(!accepted)return showTerms();
-  const n=Math.floor(+st.value),g=Math.floor(n/100);
+ const n=Math.floor(+st.value),g=gramOf(n);
   if(n<100)return;
   if(n>20000){$('#e2').textContent='Максимум 20000 звёзд';return}
   starQty=n;starGram=g;
-  $('#stQty').textContent=n;$('#stGram').textContent=g;
+  $('#stQty').textContent=n;$('#stGram').textContent=g.toFixed(2);
   $('#e5').textContent='';
   $('#st-step1').style.display='block';$('#st-step2').style.display='none';
   $('#ovStar').classList.add('on');
@@ -728,7 +732,7 @@ b2.onclick=()=>{
 $('#stCancel').onclick=()=>$('#ovStar').classList.remove('on');
 $('#stNext').onclick=()=>{
   $('#stSum').textContent=starQty+' ★';
-  $('#stRecv').textContent=starGram+' GRAM';
+ $('#stRecv').textContent=starGram.toFixed(2)+' GRAM';
   $('#e6').textContent='';
   $('#st-step1').style.display='none';$('#st-step2').style.display='block';
 };
@@ -748,7 +752,7 @@ $('#stSend').onclick=async()=>{
         $('#ovStar').classList.remove('on');
         closeP();
         toast('Оплата прошла, заявка отправлена');
-        setTimeout(()=>sheet('Заявка отправлена','Оплата <b>'+starQty+' ★</b> прошла.<br>Заявка на <b>'+starGram+' GRAM</b> отправлена, ожидайте 10–20 минут.'),350);
+        setTimeout(()=>sheet('Заявка отправлена','Оплата <b>'+starQty+' ★</b> прошла.<br>Заявка на <b>'+(d.gram!=null?Number(d.gram):starGram).toFixed(2)+' GRAM</b> отправлена, ожидайте 10–20 минут.'),350);
       } else if(stt==='failed'){
         $('#e6').textContent='Оплата не прошла';
       } else if(stt==='cancelled'){
